@@ -76,9 +76,11 @@ a { color: inherit; text-underline-offset: .2em; }
 .pitch { font-size: 24px; line-height: 1.45; }
 
 .wide img, .wide video { display: block; width: 100%; height: auto; }
-.sail img { height: min(56.25vw, 86svh); object-fit: cover; object-position: 50% 78%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
-.village { margin-top: 128px; }
-.village img { min-height: 340px; object-fit: cover; }
+.sail img { height: min(56.25vw, 86svh); object-fit: cover; object-position: 50% 78%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22% 76%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22% 76%, transparent); }
+/* the page takes the colour of the picture's sky above it and of its woods below it, and the picture fades into both */
+.village { margin-top: 24px; padding: 104px 0 120px; background: linear-gradient(var(--night), #1e2142 200px, #1e2142 40%, #17222c 70%, #17222c calc(100% - 190px), var(--night)); }
+.village img { min-height: 340px; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 17% 80%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 17% 80%, transparent); }
+.village + .skal-in .skal-head:first-child { margin-top: 0; }
 
 .skal-in { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
 .skal-in:last-child { padding-bottom: 190px; }
@@ -107,7 +109,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .arms b { display: block; min-height: 2.4em; font-size: 16px; line-height: 1.2; color: var(--ice); }
 .arms span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; }
 
-.chiefs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
+.chiefs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24% 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 24% 88%, transparent); }
 .chiefs img { width: 100%; }
 
 .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px 40px; margin-top: 48px; }
@@ -205,7 +207,8 @@ footer p { max-width: 70ch; }
   .skal-row.flip .shot { order: -1; }
   .skal-head { gap: 16px; margin-top: 48px; }
   .skal-pair { gap: 48px; margin-top: 36px; }
-  .skal-pair + .skal-head, .skal-row + .skal-head, .arms, .village { margin-top: 80px; }
+  .skal-pair + .skal-head, .skal-row + .skal-head, .arms { margin-top: 80px; }
+  .village { margin-top: 16px; padding: 64px 0 72px; }
   .arms ul { grid-template-columns: repeat(2, 1fr); }
   .chiefs { margin: 32px calc(var(--gutter) * -1) 0; }
   .tree { margin-top: 8px; }
