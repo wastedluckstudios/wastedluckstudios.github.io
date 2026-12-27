@@ -2,11 +2,12 @@
    Three voices, one page:
    studio     black and bone ivory from the logo, Palatino
    Skal       the game's own rules (STIL.md): Silkscreen + Nunito, night/fjord/ice, notched panels
-   Gorequiem  the game's own font: Jersey 10 */
+   Gorequiem  the game's own fonts: Manufacturing Consent for names, Jersey 10 for text */
 
 @font-face { font-family: Silkscreen; src: url(fonts/SilkscreenTR-Regular.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Nunito; src: url(fonts/Nunito-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: Jersey; src: url(fonts/Jersey10.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Consent; src: url(fonts/ManufacturingConsent-Regular.woff2) format("woff2"); font-display: swap; }
 
 :root {
   --black: #000;
@@ -51,7 +52,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .blade-skal { clip-path: polygon(0 0, 56% 0, 43.5% 100%, 0 100%); }
 .blade-skal > img:first-child { left: 0; width: 57%; object-position: 50% 30%; image-rendering: pixelated; }
 .blade-gore { clip-path: polygon(56.5% 0, 100% 0, 100% 100%, 44% 100%); }
-.blade-gore > img:first-child { right: 0; width: 52%; object-position: 50% 60%; }
+.blade-gore > img:first-child { right: 0; width: 52%; object-position: 100% 60%; }
 .blade:is(:hover, :focus-visible) > img:first-child { filter: brightness(1.2); }
 .blade:focus-visible { outline: none; }
 .blade:focus-visible .tag { outline: 3px solid var(--bone); outline-offset: 8px; }
@@ -121,13 +122,43 @@ a { color: inherit; text-underline-offset: .2em; }
 
 /* ---------- Gorequiem: starts behind the same cut ---------- */
 
-.gore { position: relative; margin-top: -90px; padding: 190px 0 96px; background: var(--black); clip-path: polygon(0 90px, 100% 0, 100% 100%, 0 100%); color: #cfc2ae; font: 24px/1.35 Jersey, sans-serif; text-align: center; }
+.gore { position: relative; margin-top: -90px; padding: 0 0 112px; background: var(--black); clip-path: polygon(0 90px, 100% 0, 100% 100%, 0 100%); color: #cfc2ae; font: 24px/1.35 Jersey, sans-serif; }
 .gore-in { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
-.gore h2 img { width: min(640px, 100%); margin: 0 auto; }
-.gore .lead { max-width: 26em; margin: 28px auto 0; font-size: 28px; color: #fff4d8; text-wrap: balance; }
-.cast { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; }
-.cast img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
-.status { margin-top: 16px; }
+.gore h3, .gore h4, .gore-line { font-family: Consent, serif; font-weight: 400; color: #fff4d8; }
+.gore h3 { font-size: 56px; line-height: 1.05; text-wrap: balance; }
+.gore h4 { font-size: 36px; line-height: 1.1; color: #e2b25c; }
+.gore p { text-wrap: pretty; }
+
+/* the king stands behind the cut, the name lies in the fog at his feet */
+.gore-key img { width: 100%; height: clamp(480px, 46vw, 860px); object-fit: cover; object-position: 54% 30%; image-rendering: pixelated; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+.gore-intro { position: relative; margin-top: -120px; text-align: center; }
+.gore h2 img { width: min(680px, 100%); margin: 0 auto; }
+.gore-line { margin-top: 28px; font-size: 44px; line-height: 1.1; text-wrap: balance; }
+.gore-line span { display: inline-block; }
+.gore .lead { max-width: 30em; margin: 20px auto 0; font-size: 28px; text-wrap: balance; }
+.gore-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }
+.gore-links a { padding: 10px 22px 12px; background: #6d1414; color: #fff4d8; line-height: 1; text-decoration: none; box-shadow: inset 0 0 0 2px #a8322a; }
+.gore-links a:hover { background: #8c1c1a; }
+
+.gore-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 56px; align-items: end; margin-top: 136px; }
+.gore-cast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 48px; padding: 0; list-style: none; }
+.gore-cast img { width: 100%; image-rendering: pixelated; -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
+.gore-cast p, .gore-places p { margin-top: 8px; }
+
+.gore-places { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 40px; margin-top: 48px; }
+.gore-places video { display: block; width: 100%; height: auto; background: #0a0707; }
+.gore-places figcaption { margin-top: 18px; }
+
+.gore-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: center; margin-top: 136px; }
+.gore-row p { margin-top: 18px; }
+
+.gore-oath { margin-top: 136px; text-align: center; }
+.gore-oath h3 { color: #ef4f3c; }
+.gore-oath p { max-width: 24em; margin: 18px auto 0; font-size: 28px; text-wrap: balance; }
+
+.gore-facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px 40px; margin-top: 112px; }
+.gore-facts dt { color: #e2b25c; }
+.gore-facts dd { color: #fff4d8; }
 
 /* ---------- Contact, footer ---------- */
 
@@ -179,8 +210,21 @@ footer p { max-width: 70ch; }
   .facts { grid-template-columns: 1fr 1fr; margin-top: 32px; }
   .skal-in:last-child { padding-bottom: 120px; }
 
-  .gore { margin-top: -40px; padding: 110px 0 56px; clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%); }
-  .gore .lead { font-size: 25px; }
+  .gore { margin-top: -40px; padding-bottom: 64px; clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%); font-size: 22px; }
+  .gore h3 { font-size: 40px; }
+  .gore h4 { font-size: 30px; }
+  .gore-key img { height: 88vw; }
+  .gore-intro { margin-top: -56px; }
+  .gore-line { font-size: 32px; }
+  .gore .lead, .gore-oath p { font-size: 24px; }
+  .gore-head, .gore-row, .gore-places { grid-template-columns: 1fr; }
+  .gore-head, .gore-row, .gore-oath { margin-top: 88px; }
+  .gore-head { gap: 14px; }
+  .gore-row { gap: 28px; }
+  .gore-cast { grid-template-columns: 1fr 1fr; gap: 32px 16px; margin-top: 32px; }
+  .gore-cast p { font-size: 20px; line-height: 1.25; }
+  .gore-places { gap: 44px; margin-top: 32px; }
+  .gore-facts { grid-template-columns: 1fr 1fr; margin-top: 72px; }
 
   .desk { padding-top: 56px; padding-bottom: 56px; }
 }
