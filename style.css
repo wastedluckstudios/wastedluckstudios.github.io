@@ -58,7 +58,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .blade:focus-visible .tag { outline: 3px solid var(--bone); outline-offset: 8px; }
 .tag { position: absolute; z-index: 1; bottom: 40px; max-width: none; }
 .blade-skal .tag { left: var(--gutter); width: 222px; }   /* 2 screen pixels per logo pixel */
-.blade-gore .tag { right: var(--gutter); width: 260px; bottom: 30px; }
+.blade-gore .tag { right: var(--gutter); width: 350px; bottom: 26px; filter: brightness(1.45) drop-shadow(0 0 22px rgb(255 84 40 / .5)); }   /* dark red on black: lifted so that it reads beside Skal */
 
 /* ---------- Skal ---------- */
 
@@ -71,6 +71,8 @@ a { color: inherit; text-underline-offset: .2em; }
 /* the intro sits in the scene's own sky */
 .skal-intro { display: grid; grid-template-columns: auto minmax(0, 34em); justify-content: space-between; align-items: center; gap: 48px 72px; max-width: 1240px; margin: 0 auto; padding: 120px var(--gutter) 72px; }
 .skal-intro h2 img { width: 444px; }   /* 4 screen pixels per logo pixel */
+.hook { font: 400 28px/1.25 Silkscreen, monospace; text-transform: uppercase; color: var(--ice); }
+.hook span { display: inline-block; }
 .pitch { font-size: 24px; line-height: 1.45; }
 
 .wide img, .wide video { display: block; width: 100%; height: auto; }
@@ -176,7 +178,7 @@ footer p { max-width: 70ch; }
 
 @media (max-width: 1100px) {
   .blade-skal .tag { width: 111px; }
-  .blade-gore .tag { width: 150px; }
+  .blade-gore .tag { width: 210px; }
   .skal-intro h2 img { width: 333px; }
   .arms ul { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
   .arms b { min-height: 0; }
@@ -189,10 +191,11 @@ footer p { max-width: 70ch; }
   .studio p { font-size: 18px; }
   .games { height: 72vw; }
   .blade-skal .tag { left: 20px; bottom: 20px; }
-  .blade-gore .tag { right: 16px; bottom: 14px; width: 128px; }
+  .blade-gore .tag { right: 14px; bottom: 12px; width: min(44vw, 210px); }
 
   .skal-intro { grid-template-columns: 1fr; gap: 32px; padding-top: 72px; padding-bottom: 32px; }
   .skal-intro h2 img { width: 222px; }
+  .hook { font-size: 22px; }
   .pitch { font-size: 20px; }
   .skal h3 { font-size: 24px; }
   .skal h4 { font-size: 16px; }
