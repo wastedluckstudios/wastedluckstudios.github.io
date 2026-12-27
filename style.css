@@ -189,3 +189,49 @@ footer p { max-width: 70ch; }
   html { scroll-behavior: auto; }
   .blade > img:first-child { transition: none; }
 }
+
+/* ---------- The rail: our own scroll bar, for a mouse only ---------- */
+
+.rail { display: none; }
+
+@media (pointer: fine) and (scripting: enabled) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+
+  .rail { --tone: var(--bone); display: block; position: fixed; z-index: 9; right: 0; top: 50%; width: 52px; height: min(50vh, 420px); margin-top: calc(min(50vh, 420px) / -2); color: var(--tone); cursor: grab; touch-action: none; user-select: none; transition: color .6s; animation: rail-in .9s .3s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .rail::before { content: ""; position: absolute; inset: -28px 0; }
+  .rail.held { cursor: grabbing; }
+  .rail[data-part="skal"] { --tone: var(--ice); }
+  .rail[data-part="gorequiem"] { --tone: #ef4f3c; }
+
+  .rail .line, .rail .line::after { position: absolute; width: 2px; background: currentColor; transform-origin: top; }
+  .rail .line { right: 25px; top: 0; bottom: 0; background: rgb(255 255 255 / .22); box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
+  .rail .line::after { content: ""; inset: 0; transform: scaleY(var(--y, 0)); }
+
+  .rail b { position: absolute; right: 23px; top: 0; width: 6px; height: 44px; margin-top: -22px; background: currentColor; box-shadow: 0 0 0 2px rgb(0 0 0 / .45), 0 0 18px -2px currentColor; translate: 0 calc(var(--y, 0) * min(50vh, 420px)); scale: 1 var(--pull, 1); transition: width .25s, right .25s; }
+  .rail:is(:hover, .held) b { width: 12px; right: 20px; }
+
+  .rail span { position: absolute; right: 21px; top: calc(var(--at, 0) * 100%); padding: 4px 24px 4px 12px; font: 17px/1.3 var(--studio); color: var(--bone); white-space: nowrap; cursor: pointer; pointer-events: none; translate: 0 -50%; }
+  .rail span::before { content: ""; position: absolute; inset: 0 16px 0 0; z-index: -1; background: rgb(0 0 0 / .72); }
+  .rail span::after { content: ""; position: absolute; right: 0; top: 50%; width: 10px; height: 2px; margin-top: -1px; background: var(--bone); opacity: 1; clip-path: inset(0); }
+  .rail span { clip-path: inset(0 0 0 calc(100% - 10px)); transition: clip-path .45s cubic-bezier(.2, .8, .2, 1), color .3s; }
+  .rail:is(:hover, .held) span, .rail.moving span.here { clip-path: inset(0); pointer-events: auto; }
+  .rail:is(:hover, .held) span:nth-of-type(2) { transition-delay: .05s; }
+  .rail:is(:hover, .held) span:nth-of-type(3) { transition-delay: .1s; }
+  .rail span:hover, .rail span.here { color: var(--tone); }
+
+  @keyframes rail-in { from { opacity: 0; transform: translateX(40px); } }
+}
+
+@media (pointer: fine) and (max-width: 700px) {
+  .rail { width: 36px; }
+  .rail span { display: none; }
+  .rail .line { right: 11px; }
+  .rail b, .rail:is(:hover, .held) b { right: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail, .rail * { animation: none; transition: none; }
+}
+
+[tabindex="-1"]:focus { outline: none; }

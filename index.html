@@ -173,13 +173,103 @@
   <p id="privacy">This site has no cookies, no trackers and no forms. It is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security. If you e-mail us, we use your address to answer you.</p>
 </footer>
 
+<div class="rail" aria-hidden="true">
+  <i class="line"></i>
+  <span data-to="#skal">Skal</span>
+  <span data-to="#gorequiem">Gorequiem</span>
+  <span data-to="#contact">Contact</span>
+  <b></b>
+</div>
+
 <script>
+  // Menu links move to their section and leave the address clean, without #skal at the end.
+  const clean = () => history.replaceState(null, '', location.pathname + location.search);
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const part = document.querySelector(link.hash);
+      part.tabIndex = -1;
+      part.focus({ preventScroll: true });
+      part.scrollIntoView();
+    });
+  }
+  if (location.hash) addEventListener('load', () => setTimeout(clean));
+
   // The tree starts to grow when it comes into view. With reduced motion, the full-grown still stays.
   const tree = document.querySelector('.tree video');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     tree.poster = tree.dataset.start;
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tree.preload = 'auto'; o.disconnect(); } }, { rootMargin: '1500px' }).observe(tree);
     new IntersectionObserver(([e]) => { if (e.isIntersecting) tree.play().catch(() => {}); else tree.pause(); }, { threshold: .35 }).observe(tree);
+  }
+
+  // The rail on the right replaces the browser's scroll bar: click a name, or drag the handle.
+  const rail = document.querySelector('.rail');
+  if (getComputedStyle(rail).display !== 'none') {
+    const root = document.documentElement;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const marks = [...rail.querySelectorAll('span')].map(el => ({ el, part: document.querySelector(el.dataset.to) }));
+    let max = 1, shown = 0, goal = null, last = 0, running = false, rest;
+
+    const measure = () => {
+      max = Math.max(1, root.scrollHeight - innerHeight);
+      for (const m of marks) {
+        m.top = m.part.getBoundingClientRect().top + scrollY;
+        m.el.style.setProperty('--at', Math.min(1, m.top / max));
+      }
+      wake();
+    };
+    const frame = now => {
+      const step = calm ? 1 : 1 - Math.exp(-Math.min(50, now - last) / 75);
+      last = now;
+      if (goal !== null) {
+        const left = goal * max - scrollY, move = Math.sign(left) * Math.max(1, Math.abs(left * step));
+        scrollTo({ top: Math.abs(left) < 2 ? goal * max : scrollY + move, behavior: 'instant' });
+      }
+      const gap = scrollY / max - shown;
+      shown += gap * step;
+      rail.style.setProperty('--y', shown.toFixed(5));
+      rail.style.setProperty('--pull', calm ? 1 : (1 + Math.min(1.3, Math.abs(gap) * 14)).toFixed(3));
+      const middle = scrollY + innerHeight / 2;
+      const here = scrollY > max - 2 ? marks.at(-1) : marks.findLast(m => m.top <= middle);
+      for (const m of marks) m.el.classList.toggle('here', m === here);
+      rail.dataset.part = here ? here.part.id : '';
+      if (Math.abs(gap) > .0002 || goal !== null) requestAnimationFrame(frame);
+      else { running = false; rail.style.setProperty('--pull', 1); }
+    };
+    const wake = () => {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(frame);
+    };
+    const grab = e => {
+      const box = rail.getBoundingClientRect();
+      goal = Math.max(0, Math.min(1, (e.clientY - box.top) / box.height));
+      wake();
+    };
+
+    addEventListener('scroll', () => {
+      rail.classList.add('moving');
+      clearTimeout(rest);
+      rest = setTimeout(() => rail.classList.remove('moving'), 900);
+      wake();
+    }, { passive: true });
+    rail.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      e.preventDefault();
+      const name = e.target.closest('span');
+      if (name) return document.querySelector(name.dataset.to).scrollIntoView();
+      rail.setPointerCapture(e.pointerId);
+      rail.classList.add('held');
+      grab(e);
+    });
+    rail.addEventListener('pointermove', e => { if (rail.classList.contains('held')) grab(e); });
+    for (const end of ['pointerup', 'pointercancel']) rail.addEventListener(end, () => { goal = null; rail.classList.remove('held'); });
+    new ResizeObserver(measure).observe(document.body);
+    addEventListener('resize', measure);
+    measure();
   }
 </script>
 
