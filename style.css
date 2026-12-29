@@ -95,7 +95,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .shot { width: 100%; box-shadow: 0 0 0 4px var(--outline), 0 12px 0 4px rgba(6, 9, 15, .5); }
 .skal-row + .skal-head { margin-top: 128px; }
 .tree { margin-top: 24px; }
-.tree video { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20% 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 20% 86%, transparent); }
+.tree video { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14% 91%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14% 91%, transparent); }
 
 /* the weapon hall: every weapon hangs above its own words (408 x 112 px, 68 px a stand) */
 .arms { margin-top: 128px; }
@@ -246,7 +246,7 @@ footer p { max-width: 70ch; }
   .arms li:nth-child(even)::before { --side: var(--hall-right); }
   .chiefs { margin: 32px calc(var(--gutter) * -1) 0; }
   .tree { margin-top: 8px; }
-  .tree video { height: 74vw; object-fit: cover; object-position: 43% 50%; }
+  .tree video { height: 74vw; object-fit: cover; object-position: 35% 50%; }
   .facts { grid-template-columns: 1fr 1fr; margin-top: 32px; }
   .skal-in:last-child { padding-bottom: 120px; }
 
