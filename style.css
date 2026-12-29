@@ -181,11 +181,106 @@ a { color: inherit; text-underline-offset: .2em; }
 .gore-places video { display: block; width: 100%; height: auto; }
 .gore-places figcaption { margin-top: 18px; }
 
+/* the eight dungeons without a film: their names only, like a row of doors */
+.gore-rest { margin-top: 72px; text-align: center; }
+.gore-rest p { color: #8f8576; }
+.gore-rest ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; max-width: 980px; margin: 10px auto 0; padding: 0; list-style: none; }
+.gore-rest li { font: 400 32px/1.2 Consent, serif; color: #e2b25c; white-space: nowrap; }
+
 /* every edge of a picture sinks softly into the black page: one fade across, one down */
 .gore-cast img { --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .16) 3%, rgb(0 0 0 / .52) 7%, rgb(0 0 0 / .86) 11%, #000 15%, #000 85%, rgb(0 0 0 / .86) 89%, rgb(0 0 0 / .52) 93%, rgb(0 0 0 / .16) 97%, transparent); --ends: linear-gradient(to bottom, transparent, rgb(0 0 0 / .45) 2%, rgb(0 0 0 / .8) 4.5%, #000 8%, #000 80%, rgb(0 0 0 / .72) 87%, rgb(0 0 0 / .3) 94%, transparent); }
 .gore-places video { --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .16) 2%, rgb(0 0 0 / .52) 5%, rgb(0 0 0 / .86) 8%, #000 11%, #000 89%, rgb(0 0 0 / .86) 92%, rgb(0 0 0 / .52) 95%, rgb(0 0 0 / .16) 98%, transparent); --ends: linear-gradient(to bottom, transparent, rgb(0 0 0 / .16) 3%, rgb(0 0 0 / .52) 7%, rgb(0 0 0 / .86) 12%, #000 16%, #000 82%, rgb(0 0 0 / .86) 87%, rgb(0 0 0 / .52) 92%, rgb(0 0 0 / .16) 97%, transparent); }
 .gore-row img { --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .16) 2%, rgb(0 0 0 / .52) 5%, rgb(0 0 0 / .86) 8%, #000 11%, #000 89%, rgb(0 0 0 / .86) 92%, rgb(0 0 0 / .52) 95%, rgb(0 0 0 / .16) 98%, transparent); --ends: linear-gradient(to bottom, transparent, rgb(0 0 0 / .28) 2%, rgb(0 0 0 / .72) 5%, #000 9%, #000 80%, rgb(0 0 0 / .78) 87%, rgb(0 0 0 / .38) 93%, transparent); }
 .gore-cast img, .gore-places video, .gore-row img { -webkit-mask-image: var(--sides), var(--ends); mask-image: var(--sides), var(--ends); -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* the world lets go: real captures of the game, one big film beside a column of three small ones */
+.gore-dreams { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 36px 40px; align-items: start; margin-top: 48px; }
+.gore-dreams figure { margin: 0; min-width: 0; }
+.gore-dreams figure:first-child { grid-column: 1; grid-row: 1 / span 3; }
+.gore-dreams figure:not(:first-child) { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+.gore-dreams figure:first-child figcaption { margin-top: 18px; }
+.gore-dreams figure:first-child p { margin-top: 8px; }
+.gore-dreams figure:not(:first-child) h4 { font-size: 28px; }
+.gore-dreams figure:not(:first-child) p { margin-top: 6px; font-size: 20px; line-height: 1.3; }
+.gore-limitless .dream { min-width: 0; }
+.dream { display: block; width: 100%; height: auto; image-rendering: pixelated; --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .16) 2%, rgb(0 0 0 / .52) 5%, rgb(0 0 0 / .86) 8%, #000 11%, #000 89%, rgb(0 0 0 / .86) 92%, rgb(0 0 0 / .52) 95%, rgb(0 0 0 / .16) 98%, transparent); --ends: linear-gradient(to bottom, transparent, rgb(0 0 0 / .28) 2%, rgb(0 0 0 / .72) 5%, #000 9%, #000 80%, rgb(0 0 0 / .78) 87%, rgb(0 0 0 / .38) 93%, transparent); -webkit-mask-image: var(--sides), var(--ends); mask-image: var(--sides), var(--ends); -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* the king's hall lets go: a canvas over the key art, unseen while it rests (gore.js) */
+/* The hall lets go: a canvas laid exactly over the key art. king.js sets its box. */
+.gore-key { position: relative; }
+
+.gore-key canvas.gore-dream {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gore-key canvas.gore-dream { display: none; }
+}
+
+/* small moments and the switch that holds them (gore.js) */
+/* The switch: a small note under the red links. */
+.gore-still { margin-top: 20px; text-align: center; }
+.gore-still[hidden] { display: none; }
+.gore-still button { padding: 2px 4px; border: 0; background: none; color: #8f8576; font: 20px/1.2 Jersey, sans-serif; cursor: pointer; }
+.gore-still button:hover, .gore-still button:focus-visible { color: #e2b25c; text-decoration: underline; text-underline-offset: .2em; }
+.gore-still button:focus-visible { outline: 2px solid #e2b25c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .gore-still { display: none; } }
+
+/* Hosts of the echoes. Nothing here changes the layout. */
+#gore-title, .gore-line, .gore-oath h3 { position: relative; isolation: isolate; }
+.gore-cast li { position: relative; }
+
+.gm-echo { position: absolute; margin: 0; pointer-events: none; -webkit-user-select: none; user-select: none; opacity: 0; }
+
+/* 1. The name sheds echoes (behind the name, so it stays crisp). */
+#gore-title img.gm-echo { z-index: -1; top: 0; left: 0; right: 0; margin: 0 auto; animation: gm-shed var(--gm-time) cubic-bezier(.22, .6, .36, 1) var(--gm-delay) both; }
+@keyframes gm-shed {
+  0% { opacity: 0; transform: none; filter: brightness(1.45) hue-rotate(0deg) saturate(1); }
+  12% { opacity: var(--gm-alpha); }
+  100% { opacity: 0; transform: translate(var(--gm-x), var(--gm-y)) scale(var(--gm-scale)); filter: brightness(1.45) hue-rotate(var(--gm-hue)) saturate(1.3); }
+}
+
+/* 2. He got up again. No fill: before and after, the line is just the line. */
+.gore-line span.gm-rise { animation: gm-rise 1.4s cubic-bezier(.3, .7, .3, 1); }
+@keyframes gm-rise {
+  0% { opacity: 0; transform: translateY(.35em); }
+  55% { opacity: 1; transform: translateY(-.07em); }
+  78% { transform: translateY(.02em); }
+  100% { opacity: 1; transform: none; }
+}
+.gore-line span.gm-echo { z-index: -1; animation: gm-lie 2.1s ease-in both; }
+@keyframes gm-lie {
+  0% { opacity: .4; transform: translateY(.35em); }
+  55% { opacity: .28; }
+  100% { opacity: 0; transform: translate(.06em, .44em) skewX(-7deg) scaleY(.86); }
+}
+
+/* 3. A hero stirs. The portraits are solid, so these lie on top, very faint. */
+.gore-cast img.gm-echo { top: 0; left: 0; animation: gm-drift var(--gm-time) ease-in-out var(--gm-delay) both; }
+@keyframes gm-drift {
+  0% { opacity: 0; transform: none; filter: none; }
+  25% { opacity: var(--gm-alpha); }
+  100% { opacity: 0; transform: translate(var(--gm-x), var(--gm-y)) scale(var(--gm-scale)); filter: hue-rotate(var(--gm-hue)) saturate(1.3); }
+}
+
+/* 4. The oath bleeds. */
+.gore-oath h3 .gm-echo { z-index: -1; display: block; top: 0; left: 0; width: 100%; text-align: inherit; text-wrap: inherit; transform-origin: 50% 0; animation: gm-bleed var(--gm-time) cubic-bezier(.45, .05, .7, .6) var(--gm-delay) both; }
+@keyframes gm-bleed {
+  0% { opacity: 0; transform: none; }
+  10% { opacity: var(--gm-alpha); }
+  100% { opacity: 0; transform: translate(var(--gm-x), var(--gm-y)) skewX(var(--gm-skew)) scaleY(var(--gm-scale)); }
+}
 
 .gore-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: center; margin-top: 136px; }
 .gore-row p { margin-top: 18px; }
@@ -194,7 +289,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .gore-oath h3 { color: #ef4f3c; }
 .gore-oath p { max-width: 24em; margin: 18px auto 0; font-size: 28px; text-wrap: balance; }
 
-.gore-facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px 40px; margin-top: 112px; }
+.gore-facts { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 24px 40px; margin-top: 112px; }
 .gore-facts dt { color: #e2b25c; }
 .gore-facts dd { color: #fff4d8; }
 
@@ -215,6 +310,8 @@ footer p { max-width: 70ch; }
 @media (max-width: 1100px) {
   .blade-skal .tag { width: 111px; }
   .blade-gore .tag { width: 210px; }
+  /* the small films need the width of their column: captions go below */
+  .gore-dreams figure:not(:first-child) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .skal-intro h2 img { width: 333px; }
   .arms ul { grid-template-columns: repeat(3, 1fr); margin-bottom: -36px; }
   .arms li { padding-bottom: 36px; }
@@ -274,6 +371,11 @@ footer p { max-width: 70ch; }
   .gore-cast p { font-size: 20px; line-height: 1.25; }
   .gore-places { gap: 44px; margin-top: 32px; }
   .gore-facts { grid-template-columns: 1fr 1fr; margin-top: 72px; }
+  .gore-rest { margin-top: 48px; }
+  .gore-dreams { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 44px; margin-top: 32px; }
+  .gore-dreams figure:first-child, .gore-dreams figure:not(:first-child) { grid-column: 1; grid-row: auto; }
+  .gore-rest ul { gap: 4px 22px; }
+  .gore-rest li { font-size: 26px; }
 
   .desk { padding-top: 56px; padding-bottom: 56px; }
 }

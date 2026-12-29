@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -174,6 +174,7 @@
         <a href="https://www.youtube.com/@gorequiemofficial">YouTube</a>
         <a href="https://x.com/gorequiem">X</a>
       </p>
+      <p class="gore-still"><button type="button" aria-pressed="false">Hold the world still</button></p>
     </div>
 
     <div class="gore-head">
@@ -237,6 +238,40 @@
         </figcaption>
       </figure>
     </div>
+    <div class="gore-rest">
+      <p>And eight more</p>
+      <ul>
+        <li>Plague Marsh</li>
+        <li>The Frozen Crypt</li>
+        <li>The Burning Abbey</li>
+        <li>The Hollow Asylum</li>
+        <li>The Abattoir</li>
+        <li>The Garden of Thorns</li>
+        <li>The Waste of Bones</li>
+        <li>The Broken Heaven</li>
+      </ul>
+    </div>
+
+
+    <div class="gore-head"><h3>Sometimes the hall lets go</h3><p>Rarely, and never twice in a row, the world itself gives way. Nothing is laid over the picture. The stones do it.</p></div>
+    <div class="gore-dreams">
+      <figure>
+        <img class="dream" src="img/gore-dream-death-still.webp" data-live="img/gore-dream-death.webp" alt="Gameplay: the stone hall winds round the hero in a red and amber spiral." width="384" height="216" loading="lazy">
+        <figcaption><h4>When a hero dies</h4><p>The hall turns round the body and runs down a drain. Everything in it sheds echoes.</p></figcaption>
+      </figure>
+      <figure>
+        <img class="dream" src="img/gore-dream-seal-still.webp" data-live="img/gore-dream-seal.webp" alt="Gameplay: a hero stands in a marsh while the ground around them swirls like oil in orange and blue." width="384" height="216" loading="lazy">
+        <figcaption><h4>On the blue seal</h4><p>While you stand on it, the floor runs like oil and winds towards you. Step off and it drains.</p></figcaption>
+      </figure>
+      <figure>
+        <img class="dream" src="img/gore-dream-stairs-still.webp" data-live="img/gore-dream-stairs.webp" alt="Gameplay: the walls and floor of a hall pour round the hero in a blue and orange whirl." width="384" height="216" loading="lazy">
+        <figcaption><h4>On the stairs</h4><p>The hall you leave pours down a turning well. The next one locks together out of it.</p></figcaption>
+      </figure>
+      <figure>
+        <img class="dream" src="img/gore-dream-kneel-still.webp" data-live="img/gore-dream-kneel.webp" alt="Gameplay: the floor of a church is laced with a pink and violet cobweb of glowing joints." width="400" height="225" loading="lazy">
+        <figcaption><h4>Where a relic lands</h4><p>The joints of the floor turn into a cobweb of glass, and the floor sinks a little towards it.</p></figcaption>
+      </figure>
+    </div>
 
     <div class="gore-row">
       <img src="img/gore-empress.webp" alt="Gameplay: the Pale Empress stands in a spiral of burning shots while a barbarian splits the floor in front of her" width="1280" height="720" loading="lazy">
@@ -244,6 +279,15 @@
         <h3>Take what the boss wore</h3>
         <p>The Pale Empress does not aim at you. She fills the room and lets you find the gap.</p>
         <p>Every boss carries armor made for your specialization. Levels, skills, talents and gear stay with your hero from run to run, from level 1 to 100.</p>
+      </div>
+    </div>
+
+    <div class="gore-row gore-limitless">
+      <img class="dream" src="img/gore-dream-pour-still.webp" data-live="img/gore-dream-pour.webp" alt="Gameplay: a cracked, icy blue stone floor spreads over orange earth beneath the hero." width="480" height="270" loading="lazy">
+      <div>
+        <h3>Past the last dungeon, the Limitless</h3>
+        <p>An endless open world of twelve kinds of country, for heroes who have finished the Broken Heaven. One life per run.</p>
+        <p>When you cross into a new country, its ground runs over the old one.</p>
       </div>
     </div>
 
@@ -256,6 +300,7 @@
       <div><dt>Genre</dt><dd>Dark fantasy roguelike</dd></div>
       <div><dt>Developer</dt><dd>Wasted Luck Studios</dd></div>
       <div><dt>Classes</dt><dd>17, with 51 specializations</dd></div>
+      <div><dt>Dungeons</dt><dd>12, and the Limitless</dd></div>
       <div><dt>Status</dt><dd>In development</dd></div>
     </dl>
   </div>
@@ -314,9 +359,19 @@
   }
 
   // The Gorequiem films play only while they are on screen. With reduced motion, their stills stay.
+  // "Hold the world still" (gore.js) stops them too, and lets them go on when it is released.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const films = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }, { threshold: .25 });
-    for (const film of document.querySelectorAll('.gore-places video')) films.observe(film);
+    const still = () => document.documentElement.dataset.goreStill === '1';
+    const seen = new Set();
+    const films = new IntersectionObserver(es => {
+      for (const e of es) {
+        if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
+        if (e.isIntersecting && !still()) e.target.play().catch(() => {}); else e.target.pause();
+      }
+    }, { threshold: .25 });
+    const all = document.querySelectorAll('.gore-places video');
+    for (const film of all) films.observe(film);
+    document.addEventListener('gore:still', () => { for (const film of all) if (seen.has(film) && !still()) film.play().catch(() => {}); else film.pause(); });
   }
 
   // The rail on the right replaces the browser's scroll bar: click a name, or drag the handle.
@@ -387,6 +442,8 @@
     measure();
   }
 </script>
+<!-- Raise both numbers (here and at style.css) whenever one of the two files changes, or a returning visitor gets the new page with an old file. -->
+<script src="gore.js?v=2" defer></script>
 
 </body>
 </html>
