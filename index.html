@@ -60,7 +60,7 @@
       </p>
     </div>
   </div>
-  <div class="wide sail"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/skal-voyage-still.webp"><img class="px " src="img/skal-voyage.webp" alt="A longship with a red striped sail carries the Jarl and three companions across a fjord at sunset" width="320" height="180"></picture></div>
+  <div class="wide sail"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/skal-voyage-still.webp"><img class="px " src="img/skal-voyage.webp" alt="A longship with a red striped sail carries the Jarl and three companions across a fjord at sunset" width="320" height="180" loading="lazy" decoding="async"></picture></div>
 
   <div class="skal-in">
     <div class="skal-row">
@@ -143,7 +143,7 @@
     </div>
   </div>
 
-  <div class="wide tree"><video src="img/skal-yggdrasil.mp4" poster="img/skal-yggdrasil-still.webp" data-start="img/skal-yggdrasil-start.webp" width="1728" height="864" preload="none" muted loop playsinline aria-label="At night under the northern lights, Yggdrasil grows from a small tree into a giant as light runs up its branches. The view pulls back from the Jarl on the hill until the village, the ship and the moon come into sight"></video></div>
+  <div class="wide tree"><video src="img/skal-yggdrasil.mp4" data-still="img/skal-yggdrasil-still.webp" data-start="img/skal-yggdrasil-start.webp" width="1728" height="864" preload="none" muted loop playsinline aria-label="At night under the northern lights, Yggdrasil grows from a small tree into a giant as light runs up its branches. The view pulls back from the Jarl on the hill until the village, the ship and the moon come into sight"></video><noscript><img src="img/skal-yggdrasil-still.webp" alt="Yggdrasil full grown under the northern lights" width="1728" height="864" loading="lazy"></noscript></div>
 
   <div class="skal-in">
     <dl class="facts">
@@ -296,12 +296,16 @@
   if (location.hash) addEventListener('load', () => setTimeout(clean));
 
   // The tree starts to grow when it comes into view. With reduced motion, the full-grown still stays.
+  // Its picture and film are fetched only when the visitor gets near, so the first screen stays light.
   const tree = document.querySelector('.tree video');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    tree.poster = tree.dataset.start;
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tree.preload = 'auto'; o.disconnect(); } }, { rootMargin: '1500px' }).observe(tree);
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) tree.play().catch(() => {}); else tree.pause(); }, { threshold: .35 }).observe(tree);
-  }
+  const treeStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    tree.poster = treeStill ? tree.dataset.still : tree.dataset.start;
+    if (!treeStill) tree.preload = 'auto';
+  }, { rootMargin: '1500px' }).observe(tree);
+  if (!treeStill) new IntersectionObserver(([e]) => { if (e.isIntersecting) tree.play().catch(() => {}); else tree.pause(); }, { threshold: .35 }).observe(tree);
 
   // The Gorequiem films play only while they are on screen. With reduced motion, their stills stay.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
