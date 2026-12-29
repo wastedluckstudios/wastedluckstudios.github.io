@@ -95,8 +95,10 @@ a { color: inherit; text-underline-offset: .2em; }
 .shot { width: 100%; box-shadow: 0 0 0 4px var(--outline), 0 12px 0 4px rgba(6, 9, 15, .5); }
 .skal-row + .skal-head { margin-top: 128px; }
 .tree { margin-top: 24px; }
-@media (scripting: none) { .tree video { display: none; } }   /* without scripts the still below stands in */
 .tree video, .tree img { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14% 91%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14% 91%, transparent); }
+/* with reduced motion, or without scripts, a plain picture of the grown tree stands in for the film. Hidden, it is not fetched */
+.tree img { display: none; }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .tree video { display: none; } .tree img { display: block; } }
 
 /* the weapon hall: every weapon hangs above its own words (408 x 112 px, 68 px a stand) */
 .arms { margin-top: 128px; }
