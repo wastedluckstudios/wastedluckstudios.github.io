@@ -251,7 +251,9 @@ footer p { max-width: 70ch; }
   .chiefs { margin: 32px calc(var(--gutter) * -1) 0; }
   .tree { margin-top: 8px; }
   .tree video, .tree img { height: 74vw; object-fit: cover; object-position: 35% 50%; }
-  .facts { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+  .facts { grid-template-columns: auto auto; justify-content: start; gap: 24px 20px; margin-top: 32px; }   /* columns as wide as their words, so no name breaks in two */
+  .facts dt { font-size: 15px; }
+  .facts dd { font-size: 17px; }
   .skal .facts + .links { margin-top: 40px; }
   .skal-in:last-child { padding-bottom: 120px; }
 
