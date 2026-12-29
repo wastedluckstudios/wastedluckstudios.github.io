@@ -217,6 +217,8 @@ footer p { max-width: 70ch; }
   .arms li { padding-bottom: 36px; }
   .arms li:nth-child(3n+1)::before { --side: var(--hall-left); }
   .arms li:nth-child(3n)::before { --side: var(--hall-right); }
+  .skal-row { grid-template-columns: 1.2fr 1fr; gap: 40px; }   /* a wider text column, or it runs to a few words a line */
+  .skal-row.flip { grid-template-columns: 1fr 1.2fr; }
 }
 
 @media (max-width: 820px) {
