@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -93,7 +93,7 @@
     </div>
   </div>
 
-  <div class="wide village"><img class="px" src="img/skal-village.webp" alt="The whole village at sunset: houses in a half circle around the fire, longhouse, forge and market, a palisade with a watchtower, and villagers fishing from the jetty beside the longship" width="880" height="360" loading="lazy"></div>
+  <div class="wide village"><video class="px" src="img/skal-village.mp4" data-start="img/skal-village.webp?v=2" width="1760" height="720" preload="none" muted loop playsinline aria-label="The whole village from sunset to night: villagers fish from the jetty, chop wood and tend the market, then gather around the fire under the northern lights, and the evening comes round again"></video><img class="px" src="img/skal-village.webp?v=2" alt="The whole village at sunset: houses in a half circle around the fire, longhouse, forge and market, a palisade with a watchtower, and villagers fishing from the jetty beside the longship" width="880" height="360" loading="lazy"></div>
 
   <div class="skal-in">
     <div class="skal-head">
@@ -358,6 +358,26 @@
     new IntersectionObserver(([e]) => { if (e.isIntersecting) tree.play().catch(() => {}); else tree.pause(); }, { threshold: .35 }).observe(tree);
   }
 
+  // The village lives while it is on screen. Night falls in the film, and the page's own sky around it darkens with it.
+  // The times are those of the film: dusk until 12 s, night from 17 s to 29 s, dusk again at 34 s.
+  const village = document.querySelector('.village'), life = village.querySelector('video');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ease = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+    const sky = () => {
+      const t = life.currentTime;
+      village.style.setProperty('--dark', (t < 29 ? ease((t - 12) / 5) : 1 - ease((t - 29) / 5)).toFixed(3));
+      if (!life.paused) requestAnimationFrame(sky);
+    };
+    life.addEventListener('play', () => requestAnimationFrame(sky));
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      life.poster = life.dataset.start;
+      life.preload = 'auto';
+    }, { rootMargin: '1200px' }).observe(life);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) life.play().catch(() => {}); else life.pause(); }, { threshold: .2 }).observe(life);
+  }
+
   // The Gorequiem films play only while they are on screen. With reduced motion, their stills stay.
   // "Hold the world still" (gore.js) stops them too, and lets them go on when it is released.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -443,7 +463,7 @@
   }
 </script>
 <!-- Raise both numbers (here and at style.css) whenever one of the two files changes, or a returning visitor gets the new page with an old file. -->
-<script src="gore.js?v=4" defer></script>
+<script src="gore.js?v=5" defer></script>
 
 </body>
 </html>
