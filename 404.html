@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Wasted Luck Studios</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<!-- GitHub shows this page for every address that does not exist. Some of those are doors for testers: see tools/share-build.mjs. -->
+<style>
+@font-face { font-family: Nunito; src: url(/fonts/Nunito-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Jersey; src: url(/fonts/Jersey10.woff2) format("woff2"); font-display: swap; }
+:root { --back: #000; --text: #f9ebd2; --dim: #b9ad98; --line: #4a4437; --act: #f9ebd2; --act-over: #fff; --on-act: #000; --font: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --size: 18px; }
+:root[data-theme="gorequiem"] { --text: #fff4d8; --dim: #b5aa94; --line: #43201c; --act: #6d1414; --act-over: #8c1c1a; --on-act: #fff4d8; --font: Jersey, sans-serif; --size: 23px; }
+:root[data-theme="skal"] { --back: #121826; --text: #e6edf2; --dim: #a9b8c6; --line: #2e3a4f; --act: #68a0c8; --act-over: #7db1d6; --on-act: #121826; --font: Nunito, sans-serif; --size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--back); }
+body { min-height: 100svh; display: grid; place-items: center; padding: 48px clamp(20px, 5vw, 72px); background: var(--back); color: var(--text); font: var(--size)/1.5 var(--font); }
+main { width: 100%; max-width: 640px; }
+img { display: block; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.mid { text-align: center; }
+.mid img { width: 150px; margin: 0 auto 32px; }
+form { max-width: 320px; margin: 0 auto; text-align: left; }
+label { display: block; margin-bottom: 6px; }
+input { width: 100%; padding: 12px 14px; border: 1px solid var(--dim); border-radius: 0; background: transparent; color: inherit; font: inherit; }
+button { padding: 11px 22px; border: 0; border-radius: 0; background: var(--act); color: var(--on-act); font: inherit; cursor: pointer; }
+button:hover { background: var(--act-over); }
+button:disabled { opacity: .6; cursor: default; }
+form button { width: 100%; margin-top: 12px; }
+.say { min-height: 1.5em; margin-top: 12px; }
+#logo { width: min(100%, 420px); margin: 0 auto 28px; }
+#logo.px { width: 222px; image-rendering: pixelated; }
+h1 { font-size: 1.5em; line-height: 1.2; font-weight: inherit; }
+h1:focus-visible { outline: 0; }
+.dim { color: var(--dim); }
+.file { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+h2 { font-size: 1.15em; line-height: 1.25; font-weight: inherit; }
+progress { display: block; width: 100%; height: 8px; margin-top: 16px; border: 0; background: var(--line); accent-color: var(--act); appearance: none; }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--text); }
+progress::-moz-progress-bar { background: var(--text); }
+ol, ul { padding-left: 1.3em; }
+.steps { margin-top: 14px; color: var(--dim); }
+details { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+summary { cursor: pointer; }
+#notes > * { margin-top: 12px; }
+#notes li { margin-top: 6px; }
+#notes strong { font-weight: inherit; color: var(--text); }
+#notes { color: var(--dim); overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <section id="none" class="mid">
+    <a href="/"><img src="/img/logo-transparent-ivory.svg" alt="Wasted Luck Studios" width="933" height="1060"></a>
+    <p>There is nothing at this address.</p>
+    <p><a href="/">Go to the start page</a></p>
+  </section>
+
+  <section id="door" class="mid" hidden>
+    <img src="/img/logo-transparent-ivory.svg" alt="Wasted Luck Studios" width="933" height="1060">
+    <form>
+      <input type="text" autocomplete="username" value="tester" hidden>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required autocapitalize="off" spellcheck="false">
+      <button>Open</button>
+      <p class="say" role="status"></p>
+    </form>
+  </section>
+
+  <section id="room" hidden>
+    <img id="logo" alt="">
+    <h1 tabindex="-1"></h1>
+    <p id="when" class="dim"></p>
+    <p id="phone" hidden>The game runs on a computer. Open this address there to download it.</p>
+    <div id="files"></div>
+    <details><summary>What is new</summary><div id="notes"></div></details>
+  </section>
+</main>
+
+<script>
+(async () => {
+  const $ = (q) => document.querySelector(q);
+  const text = new TextEncoder();
+  const LOGOS = { gorequiem: ['/img/gorequiem-logo.webp', 1200, 400], skal: ['/img/skal-logo.png', 111, 43] };
+  let address;
+  try { address = decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, '').toLowerCase(); } catch { return; }
+  if (!/^[a-z0-9-]{8,}$/.test(address) || !window.crypto?.subtle) return;
+
+  const derive = async (secret, salt, iterations, bits) =>
+    new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, await crypto.subtle.importKey('raw', text.encode(secret), 'PBKDF2', false, ['deriveBits']), bits));
+  const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const aes = (raw) => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const open = (key, aad, box) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.subarray(0, 12), additionalData: text.encode(aad) }, key, box.subarray(12));
+  const el = (tag, words, cls) => { const e = document.createElement(tag); if (words) e.textContent = words; if (cls) e.className = cls; return e; };
+  const mb = (n) => Math.round(n / 1e6) + ' MB';
+
+  const id = hex(await derive(address, text.encode('wasted-luck-gate'), 300000, 128));
+  let gate;
+  try {
+    const r = await fetch(`/gate/${id}.json`, { cache: 'no-cache' });
+    if (!r.ok) return;
+    gate = await r.json();
+  } catch { return; }
+  $('#none').hidden = true;
+  $('#door').hidden = false;
+  $('#pw').focus();
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = $('form button'), say = $('.say');
+    button.disabled = true;
+    say.textContent = 'Opening...';
+    const raw = await derive(address + '\n' + $('#pw').value, bytes(gate.salt), gate.iter, 256);
+    let page;
+    try { page = JSON.parse(new TextDecoder().decode(await open(await aes(raw), id, bytes(gate.data)))); }
+    catch { say.textContent = 'That password is not right.'; button.disabled = false; $('#pw').select(); return; }
+    const mac = await crypto.subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    show(page, await aes(await crypto.subtle.sign('HMAC', mac, text.encode('piece'))));
+  });
+
+  function show(page, key) {
+    document.documentElement.dataset.theme = page.theme;
+    document.title = page.name + ' for testers';
+    const logo = LOGOS[page.theme];
+    if (logo) { [$('#logo').src, $('#logo').width, $('#logo').height] = logo; $('#logo').alt = page.name; $('#logo').classList.toggle('px', page.theme === 'skal'); }
+    else $('#logo').hidden = true;
+    $('h1').textContent = page.title.includes(page.tag) ? page.title : `${page.tag}: ${page.title}`;
+    $('#when').textContent = 'Released ' + new Date(page.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const ua = navigator.userAgent, phone = /Android|iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    $('#phone').hidden = !phone;
+    const mine = /Windows/.test(ua) ? /windows/i : /Macintosh/.test(ua) ? /mac/i : /^/;
+    for (const f of [...page.files].sort((a, b) => mine.test(b.label) - mine.test(a.label))) {
+      const box = el('div', '', 'file');
+      const row = el('div', '', 'row'), words = el('div'), button = el('button', 'Download');
+      button.setAttribute('aria-label', 'Download for ' + f.label);
+      words.append(el('h2', f.label), el('p', mb(f.size), 'dim'));
+      row.append(words, button);
+      const bar = el('progress'), say = el('p', '', 'say');
+      bar.max = f.size; bar.hidden = say.hidden = true;
+      bar.setAttribute('aria-label', 'Download of ' + f.label);
+      say.setAttribute('role', 'status');
+      const steps = el('ol', '', 'steps');
+      for (const s of f.steps) steps.append(el('li', s));
+      box.append(row, bar, say, steps);
+      button.addEventListener('click', () => get(page, key, f, button, bar, say));
+      $('#files').append(box);
+    }
+    notes($('#notes'), page.notes || '');
+    $('#door').hidden = true;
+    $('#room').hidden = false;
+    $('h1').focus();
+  }
+
+  async function get(page, key, f, button, bar, say) {
+    button.disabled = true;
+    bar.hidden = say.hidden = false;
+    bar.value = 0;
+    say.textContent = 'Downloading. Keep this page open.';
+    const loaded = new Array(f.parts.length).fill(0), out = new Array(f.parts.length);
+    const tell = () => { bar.value = Math.min(f.size, loaded.reduce((a, b) => a + b, 0)); };
+    const piece = async (i) => {
+      for (let go = 1; ; go++) {
+        try {
+          const r = await fetch(page.base + f.parts[i]);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const got = [], reader = r.body.getReader();
+          for (let c; !(c = await reader.read()).done; ) { got.push(c.value); loaded[i] += c.value.length; tell(); }
+          // Into a Blob at once, so the browser may keep it on disk and not in memory.
+          out[i] = new Blob([await open(key, f.parts[i], new Uint8Array(await new Blob(got).arrayBuffer()))]);
+          return;
+        } catch (err) {
+          loaded[i] = 0; tell();
+          if (go === 4) throw err;
+          await new Promise((ok) => setTimeout(ok, 1500 * go));
+        }
+      }
+    };
+    try {
+      let next = 0;
+      await Promise.all([1, 2, 3].map(async () => { while (next < f.parts.length) await piece(next++); }));
+      const whole = new Blob(out, { type: 'application/zip' });
+      if (whole.size !== f.size) throw new Error('size');
+      const a = el('a');
+      a.href = URL.createObjectURL(whole);
+      a.download = f.name.replace(/(\.\w+)$/, `-${page.tag}$1`);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 120000);
+      bar.value = f.size;
+      say.textContent = 'Done. It is in your downloads folder.';
+    } catch {
+      bar.hidden = true;
+      say.textContent = 'The download stopped. Check your connection, load this page again and try once more.';
+    }
+    button.disabled = false;
+  }
+
+  // The little Markdown that release texts use. Only text is put in, never HTML.
+  function notes(to, md) {
+    let list = null;
+    const inline = (e, s) => { s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').split('**').forEach((t, i) => t && e.append(i % 2 ? el('strong', t) : t)); return e; };
+    for (const l of md.split(/\r?\n/)) {
+      const item = l.match(/^\s*[-*] +(.*)/), head = l.match(/^#+ +(.*)/);
+      if (item) { if (!list) to.append((list = el('ul'))); list.append(inline(el('li'), item[1])); continue; }
+      list = null;
+      if (head) to.append(inline(el('h2'), head[1]));
+      else if (l.trim()) to.append(inline(el('p'), l));
+    }
+  }
+})();
+</script>
+</body>
+</html>
