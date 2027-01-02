@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -174,126 +174,743 @@
         <a href="https://www.youtube.com/@gorequiemofficial">YouTube</a>
         <a href="https://x.com/gorequiem">X</a>
       </p>
-      <p class="gore-still"><button type="button" aria-pressed="false">Hold the world still</button></p>
+    </div>
+
+    <div class="gore-trailer">
+      <video src="img/gore/trailer.mp4" poster="img/gore/trailer.webp" width="1600" height="900" preload="none" controls playsinline aria-label="Gorequiem, the gameplay trailer: all twelve dungeons, their last bosses and the Limitless, with the theme of the Fallen King"></video>
+      <button type="button" class="gore-play" aria-label="Play the gameplay trailer, with sound" hidden></button>
     </div>
 
     <div class="gore-head">
       <h3>Seventeen ways in</h3>
-      <p>Every class has a rule of its own, and three specializations that change how it plays. These are four of the seventeen.</p>
+      <p>Every class has a rule of its own, and three specializations that change how it plays. Pick one and turn it round: these are the models of the game.</p>
     </div>
-    <ul class="gore-cast">
-      <li>
-        <img src="img/gore-barbarian.webp" alt="A white-bearded barbarian with a skull on each shoulder and an axe in his hand" width="720" height="800" loading="lazy">
-        <h4>Barbarian</h4>
-        <p>He does not dodge. He leaps over their heads and lands on them.</p>
-      </li>
-      <li>
-        <img src="img/gore-witch.webp" alt="A witch in a crimson dress and a crooked hat holds a long needle and a doll" width="720" height="800" loading="lazy">
+    <!-- The two showcases between these marks are written by website/source/page.mjs in the game's folder, from the game's own tables. -->
+    <!-- gore:heroes -->
+    <div class="gore-hall">
+      <div class="gore-roster" role="tablist" aria-label="The seventeen classes">
+      <button type="button" role="tab" id="gt-warrior" aria-controls="gc-warrior" aria-selected="true" style="--c:#f24e0e"><img src="img/gore/class/warrior.png" alt="" width="128" height="128"><span>Warrior</span></button>
+      <button type="button" role="tab" id="gt-mage" aria-controls="gc-mage" aria-selected="false" style="--c:#1088ff"><img src="img/gore/class/mage.png" alt="" width="128" height="128"><span>Mage</span></button>
+      <button type="button" role="tab" id="gt-rogue" aria-controls="gc-rogue" aria-selected="false" style="--c:#fbff5c"><img src="img/gore/class/rogue.png" alt="" width="128" height="128"><span>Rogue</span></button>
+      <button type="button" role="tab" id="gt-hunter" aria-controls="gc-hunter" aria-selected="false" style="--c:#069845"><img src="img/gore/class/hunter.png" alt="" width="128" height="128"><span>Hunter</span></button>
+      <button type="button" role="tab" id="gt-paladin" aria-controls="gc-paladin" aria-selected="false" style="--c:#e3cc2c"><img src="img/gore/class/paladin.png" alt="" width="128" height="128"><span>Paladin</span></button>
+      <button type="button" role="tab" id="gt-necromancer" aria-controls="gc-necromancer" aria-selected="false" style="--c:#04bf9f"><img src="img/gore/class/necromancer.png" alt="" width="128" height="128"><span>Necromancer</span></button>
+      <button type="button" role="tab" id="gt-warlock" aria-controls="gc-warlock" aria-selected="false" style="--c:#c846fa"><img src="img/gore/class/warlock.png" alt="" width="128" height="128"><span>Warlock</span></button>
+      <button type="button" role="tab" id="gt-shaman" aria-controls="gc-shaman" aria-selected="false" style="--c:#24e2fc"><img src="img/gore/class/shaman.png" alt="" width="128" height="128"><span>Shaman</span></button>
+      <button type="button" role="tab" id="gt-deathknight" aria-controls="gc-deathknight" aria-selected="false" style="--c:#babfe6"><img src="img/gore/class/deathknight.png" alt="" width="128" height="128"><span>Death Knight</span></button>
+      <button type="button" role="tab" id="gt-druid" aria-controls="gc-druid" aria-selected="false" style="--c:#8eae08"><img src="img/gore/class/druid.png" alt="" width="128" height="128"><span>Druid</span></button>
+      <button type="button" role="tab" id="gt-priest" aria-controls="gc-priest" aria-selected="false" style="--c:#fcf8f0"><img src="img/gore/class/priest.png" alt="" width="128" height="128"><span>Priest</span></button>
+      <button type="button" role="tab" id="gt-witch" aria-controls="gc-witch" aria-selected="false" style="--c:#7852cc"><img src="img/gore/class/witch.png" alt="" width="128" height="128"><span>Witch</span></button>
+      <button type="button" role="tab" id="gt-monk" aria-controls="gc-monk" aria-selected="false" style="--c:#ff9120"><img src="img/gore/class/monk.png" alt="" width="128" height="128"><span>Monk</span></button>
+      <button type="button" role="tab" id="gt-demonhunter" aria-controls="gc-demonhunter" aria-selected="false" style="--c:#eb067c"><img src="img/gore/class/demonhunter.png" alt="" width="128" height="128"><span>Demon Hunter</span></button>
+      <button type="button" role="tab" id="gt-barbarian" aria-controls="gc-barbarian" aria-selected="false" style="--c:#b39c7c"><img src="img/gore/class/barbarian.png" alt="" width="128" height="128"><span>Barbarian</span></button>
+      <button type="button" role="tab" id="gt-bard" aria-controls="gc-bard" aria-selected="false" style="--c:#ff6cb4"><img src="img/gore/class/bard.png" alt="" width="128" height="128"><span>Bard</span></button>
+      <button type="button" role="tab" id="gt-executioner" aria-controls="gc-executioner" aria-selected="false" style="--c:#c4081f"><img src="img/gore/class/executioner.png" alt="" width="128" height="128"><span>Executioner</span></button>
+      </div>
+      <div class="gore-stage">
+        <div class="gore-turn">
+          <video src="img/gore/hero/berserker.mp4?v=2" poster="img/gore/hero/berserker.webp?v=2" width="660" height="880" preload="none" muted loop playsinline aria-label="The Warrior as Berserker: the model of the game, turning"></video>
+          <p class="gore-hint" hidden>Drag to turn</p>
+        </div>
+        <div class="gore-sheets">
+      <article class="gore-class" id="gc-warrior" role="tabpanel" aria-labelledby="gt-warrior" style="--c:#f24e0e">
+        <h4>Warrior</h4>
+        <p class="gore-says">Plate, rage and no patience. He stands in the middle and lets them come.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="berserker" data-alt="The Warrior as Berserker, with Twin Axes: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Berserker</span> <i>Red to the Elbows</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Twin Axes</p>
+              <p>Two axes, no patience. Stay in the middle of them: every swing feeds your Frenzy, and it fills faster the less health you have.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="juggernaut" data-alt="The Warrior as Juggernaut, with Warhammer and Tower Shield: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Juggernaut</span> <i>The Wall That Walks</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Warhammer and Tower Shield</p>
+              <p>Walk into the crowd and let them hit you. Blocks and blows fill your Force.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="gladiator" data-alt="The Warrior as Gladiator, with Greatsword: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Gladiator</span> <i>They Came to See Him Kill</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Greatsword</p>
+              <p>One long sword and one opponent at a time. Every fourth blow is perfect.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-mage" role="tabpanel" aria-labelledby="gt-mage" style="--c:#1088ff">
+        <h4>Mage</h4>
+        <p class="gore-says">The bar is the magic. Fight on, and when it is full it breaks out by itself.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="inferno" data-alt="The Mage as Inferno, with Fire Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Inferno</span> <i>One Fire, One Victim</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Fire Staff</p>
+              <p>Your fire picks the strongest foe and eats him alive. The closer you dare to go, the faster he gets hot.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="frost" data-alt="The Mage as Frost, with Crystal Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Frost</span> <i>One Death Is Enough</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Crystal Staff</p>
+              <p>Chill them, freeze them, and kill one. He shatters, chills the next, and the whole hall comes down like glass.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="arcane" data-alt="The Mage as Arcane, with Ancient Tome: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Arcane</span> <i>One Star, or Many</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Ancient Tome</p>
+              <p>Your magic counts them. A lone foe draws every bolt into himself, in a crowd every bolt splits.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-rogue" role="tabpanel" aria-labelledby="gt-rogue" style="--c:#fbff5c">
+        <h4>Rogue</h4>
+        <p class="gore-says">Five good cuts, and the finisher goes off by itself.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="assassin" data-alt="The Rogue as Assassin, with Twin Daggers: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Assassin</span> <i>The Unseen Knife</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Twin Daggers</p>
+              <p>One of them is marked. Stay close to him, roll, and cut from behind.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="venom" data-alt="The Rogue as Venom, with Poisoned Blades: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Venom</span> <i>Mother of Vipers</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Poisoned Blades</p>
+              <p>Poison all of them and walk around them. With the fifth dose they burst, one pool runs into the next, and lead the rest through it.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="shadow" data-alt="The Rogue as Shadow, with Shadow Blades: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Shadow</span> <i>Walker Between Lights</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Shadow Blades</p>
+              <p>Roll often, and choose where from. Every shadow you leave fights where it stands, so roll around the crowd until it is between all of you.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-hunter" role="tabpanel" aria-labelledby="gt-hunter" style="--c:#069845">
+        <h4>Hunter</h4>
+        <p class="gore-says">A longbow, a pack of beasts or far too much powder. Never a fair fight.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="marksman" data-alt="The Hunter as Marksman, with Longbow: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Marksman</span> <i>Eye of the Falcon</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Longbow</p>
+              <p>Stay far away: every arrow hits harder the farther it flies. Keep 5 units clear and the ring closes on the strongest foe.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="beastmaster" data-alt="The Hunter as Beastmaster, with Hunting Horn: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Beastmaster</span> <i>Lord of the Pack</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Hunting Horn</p>
+              <p>Your beasts do the work. They eat what dies near them, and the more they eat the bigger and stronger they are, until the end of the dungeon.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="trapper" data-alt="The Hunter as Bombardier, with Powder Repeater: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Bombardier</span> <i>More Powder Than Sense</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Powder Repeater</p>
+              <p>Your bolts stick and tick. Every third blast sets off all bombs near it, one after the other.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-paladin" role="tabpanel" aria-labelledby="gt-paladin" style="--c:#e3cc2c">
+        <h4>Paladin</h4>
+        <p class="gore-says">He walks into the thick of them, and the light does the rest.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="crusader" data-alt="The Paladin as Crusader, with Holy Sword: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Crusader</span> <i>Shield of the Dawn</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Holy Sword</p>
+              <p>Walk into the thick of them. Your shield drinks their blows and everyone who presses against you, one can see it fill.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="holy" data-alt="The Paladin as Holy, with Holy Book: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Holy</span> <i>Voice of Heaven</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Holy Book</p>
+              <p>Walk right through them. Your halo opens whoever it touches, and all light that strikes an open one heals you.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="retribution" data-alt="The Paladin as Judge of Sins, with Great Hammer: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Judge of Sins</span> <i>Hammer of the Guilty</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Great Hammer</p>
+              <p>Pick one and do not stop hitting him. Every blow is counted under his feet, the fifth calls a hammer, and when Sacred Light is full the Verdict falls.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-necromancer" role="tabpanel" aria-labelledby="gt-necromancer" style="--c:#04bf9f">
+        <h4>Necromancer</h4>
+        <p class="gore-says">Dead men, blood and bone. He works with what is lying around.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="summoner" data-alt="The Necromancer as Summoner, with Skull Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Summoner</span> <i>King Without a Crown</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Skull Staff</p>
+              <p>You hardly fight. The dead do.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="blood" data-alt="The Necromancer as Blood, with Blood Chalice: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Blood</span> <i>The Crimson Chalice</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Blood Chalice</p>
+              <p>Your spells cost life. Your enemies are full of it.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="plague" data-alt="The Necromancer as Bone, with Vertebra Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Bone</span> <i>Heir of the Hollow King</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Vertebra Staff</p>
+              <p>Kill to gather splinters of bone. They circle you, they break instead of you, and with thirty in the air your next spell looses them all.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-warlock" role="tabpanel" aria-labelledby="gt-warlock" style="--c:#c846fa">
+        <h4>Warlock</h4>
+        <p class="gore-says">A demon, a curse or a fire. All three get out of hand.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="demonology" data-alt="The Warlock as Demon Tamer, with Ritual Blades: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Demon Tamer</span> <i>Keeper of the Beast</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Ritual Blades</p>
+              <p>One demon does the killing, and it grows with every soul it eats: horns, wings, fire. Kill close to it, feed it lesser demons, and stay out of its way.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="affliction" data-alt="The Warlock as Cursebringer, with Cursed Wand: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Cursebringer</span> <i>Whisperer of Curses</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Cursed Wand</p>
+              <p>Be patient. One of them you keep alive, and every curse in him grows until he is ripe to burst.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="destruction" data-alt="The Warlock as Destruction, with Chaos Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Destruction</span> <i>Heart of the Fire</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Chaos Staff</p>
+              <p>Set as many alight as you can, and the floor as well. Whatever burns gives you Embers, and five of them let Chaos loose: a skull that eats every fire on its way.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-shaman" role="tabpanel" aria-labelledby="gt-shaman" style="--c:#24e2fc">
+        <h4>Shaman</h4>
+        <p class="gore-says">Lightning, a gambler’s axe and a ring of totems.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="elemental" data-alt="The Shaman as Elemental, with Stormcaller Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Elemental</span> <i>Voice of the Tempest</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Stormcaller Staff</p>
+              <p>Staff shots and Lightning Bolt build toward free Chain Lightning casts.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="enhancement" data-alt="The Shaman as Axe and Dice, with Gambler's Axe: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Axe and Dice</span> <i>Gambler of the Storm</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Gambler's Axe</p>
+              <p>Get close, swing the big axe and watch the die. The coins around you are your streak.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="spirit" data-alt="The Shaman as Totemic, with Totem Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Totemic</span> <i>Carver of the Dead</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Totem Staff</p>
+              <p>Build a ring and keep them in it. Your totems follow your steps, so where you walk is where they burn.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-deathknight" role="tabpanel" aria-labelledby="gt-deathknight" style="--c:#babfe6">
+        <h4>Death Knight</h4>
+        <p class="gore-says">Six seals circle him. When the sixth burns, his blade speaks its word.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="dk_blood" data-alt="The Death Knight as Blood, with Two-handed Axe: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Blood</span> <i>Crimson Warden</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Two-handed Axe</p>
+              <p>Stand where it hurts. Every blow against you and every swing that finds somebody lights a rune, what you lose hardens into plates around you, and the sixth rune takes everything back at once.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="dk_frost" data-alt="The Death Knight as Ice and Steel, with Twin Frostblades: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Ice and Steel</span> <i>Frozen Monarch</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Twin Frostblades</p>
+              <p>Two fast blades on one target. Critical hits light your runes, the sixth is a storm, and the storm makes your next three strikes sure.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="dk_unholy" data-alt="The Death Knight as Sickness Bringer, with Greatsword: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Sickness Bringer</span> <i>Harbinger of Ruin</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Greatsword</p>
+              <p>Make them sick, then cut them open. Every wound that bursts lights a rune, and six runes open a grave.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-druid" role="tabpanel" aria-labelledby="gt-druid" style="--c:#8eae08">
+        <h4>Druid</h4>
+        <p class="gore-says">Wolf, bear, forest or eclipse. He is rarely one thing for long.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="feral" data-alt="The Druid as Feral, with Claws: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Feral</span> <i>Two-Skinned Hunter</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Claws</p>
+              <p>As a wolf you tear them open, and every blow fills the hunt. When it is full you are a bear and drink all that blood in one bite.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="nature" data-alt="The Druid as Nature, with Wooden Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Nature</span> <i>The Forest That Walks</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Wooden Staff</p>
+              <p>Green grows wherever you walk and cast. It stings, it slows, and all your plants grow with it.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="celestial" data-alt="The Druid as Celestial, with Moon Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Celestial</span> <i>Child of the Eclipse</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Moon Staff</p>
+              <p>The sun goes where you go, and the moon follows you. Walk at the one who has to burn and let the crowd run after you, into the moon.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-priest" role="tabpanel" aria-labelledby="gt-priest" style="--c:#fcf8f0">
+        <h4>Priest</h4>
+        <p class="gore-says">Everything he does to the dead fills his Devotion. When it is full, it answers.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="pr_holy" data-alt="The Priest as Holy, with Candle Staff: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Holy</span> <i>Keeper of the Last Light</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Candle Staff</p>
+              <p>Stay as far away as you can and throw light. Candles gather over their heads, and the further they are from you the higher they burn.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="pr_shadow" data-alt="The Priest as Shadow, with Black Psalter: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Shadow</span> <i>Reader of the Black Psalter</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Black Psalter</p>
+              <p>Put three pains on everyone and let them rot. The more of them hurt, the faster you go mad.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="pr_exorcist" data-alt="The Priest as Exorcist, with Iron Cross: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Exorcist</span> <i>He Knows Their Names</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Iron Cross</p>
+              <p>Stand far too close and pull their spirits out. Each one flies through the others and gets stronger, and the last of them come back to you until you let them all go.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-witch" role="tabpanel" aria-labelledby="gt-witch" style="--c:#7852cc">
         <h4>Witch</h4>
-        <p>Her cauldron walks behind her. It swallows whoever dies near it.</p>
-      </li>
-      <li>
-        <img src="img/gore-bard.webp" alt="A pale bard in a top hat with a violin under his chin and the bow raised" width="720" height="800" loading="lazy">
+        <p class="gore-says">Her cauldron walks behind her. It swallows whoever dies near it.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="hex" data-alt="The Witch as Hex, with Bone Needle: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Hex</span> <i>She Sews at Night</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Bone Needle</p>
+              <p>Make a doll of the strongest one, then curse it: pins, bad luck, somebody else’s head. Everyone on its threads feels it.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="brew" data-alt="The Witch as Brew, with Iron Ladle: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Brew</span> <i>Whatever Goes In</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Iron Ladle</p>
+              <p>Throw three colours on the floor and let them meet. Acid and Fire explode, Fire and Frost steam, Frost and Acid grow into crystals.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="coven" data-alt="The Witch as Coven, with Broomstick: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Coven</span> <i>Nobody Leaves the House</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Broomstick</p>
+              <p>A cat, three crows and two dead sisters do the work, and you finish it. Watch the lights: whoever wears two of them has a green ring.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-monk" role="tabpanel" aria-labelledby="gt-monk" style="--c:#ff9120">
+        <h4>Monk</h4>
+        <p class="gore-says">Every step and every blow fills his Flow. He only loses it by standing around.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="fist" data-alt="The Monk as Fist, with Bandaged Hands: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Fist</span> <i>Ten Thousand Mornings</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Bandaged Hands</p>
+              <p>Hand, foot, body: three different blows in a row are a finisher, and every finisher is louder than the last. The fifth is perfect.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="mk_spirit" data-alt="The Monk as Spirit, with Prayer Beads: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Spirit</span> <i>A Hundred and Eight</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Prayer Beads</p>
+              <p>The ring of beads widens with your Flow. When it is full it falls inward and takes everybody along.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="ironbody" data-alt="The Monk as Iron Body, with Iron Arm Rings: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Iron Body</span> <i>He Did Not Step Aside</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Iron Arm Rings</p>
+              <p>Walk into them. Every blow you give or take hardens you, and at full Iron you ring like a bell and everything near you breaks.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-demonhunter" role="tabpanel" aria-labelledby="gt-demonhunter" style="--c:#eb067c">
+        <h4>Demon Hunter</h4>
+        <p class="gore-says">He rolls straight through them, twice. The floor between burns.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="twinblades" data-alt="The Demon Hunter as Twin Crescents, with Twin Crescents: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Twin Crescents</span> <i>Close Enough to Smell Them</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Twin Crescents</p>
+              <p>Go in. Every third cut is a spin, every kill feeds your Fury, and when the crescents catch fire you do not stop turning.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="chains" data-alt="The Demon Hunter as Chains, with Burning Chains: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Chains</span> <i>Nobody Leaves the Room</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Burning Chains</p>
+              <p>Your first roll drives in one hook, the second the other, and the chain between them drags the crowd together. Then write on the floor under them.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="demonblood" data-alt="The Demon Hunter as Demon Blood, with The Black Arm: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Demon Blood</span> <i>Less of Him Every Time</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">The Black Arm</p>
+              <p>Pick the biggest and stay on it. Every blow feeds what is inside you, and when it has had enough it comes out: horns, wings, claws of green fire.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-barbarian" role="tabpanel" aria-labelledby="gt-barbarian" style="--c:#b39c7c">
+        <h4>Barbarian</h4>
+        <p class="gore-says">He does not dodge. He leaps over their heads and lands on them.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="earthshaker" data-alt="The Barbarian as Earthshaker, with Stone Maul: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Earthshaker</span> <i>The Floor Knows Him</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Stone Maul</p>
+              <p>Land, let the floor crack, and drop something heavy on the cracks: yourself, a boulder, half a mountain. The more of the floor is broken, the more of it goes up at once.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="reaver" data-alt="The Barbarian as Reaver, with Hatchets: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Reaver</span> <i>Never Touches the Ground</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Hatchets</p>
+              <p>Fill the biggest of them with hatchets, then land: all of them tear loose and fly home to you. Tear out enough, or kill enough, and you are in the air again before the blood has landed.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="ancestors" data-alt="The Barbarian as Ancestors, with Chief's Axe: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Ancestors</span> <i>Forty Fathers Behind Him</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Chief's Axe</p>
+              <p>Every leap leaves a ghost behind who fights where he stands, and when you leap again they all do. Keep them here, keep leaping, and with full Glory the rest of the tribe comes to look.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-bard" role="tabpanel" aria-labelledby="gt-bard" style="--c:#ff6cb4">
         <h4>Bard</h4>
-        <p>Everything he does lands on the beat. His dead stand up and sing.</p>
-      </li>
-      <li>
-        <img src="img/gore-executioner.webp" alt="An executioner in a pig mask and a stained apron raises a cleaver as big as his chest" width="720" height="800" loading="lazy">
+        <p class="gore-says">Everything he does lands on the beat. His dead stand up and sing.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="lute" data-alt="The Bard as Lute, with Rib Lute: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Lute</span> <i>You Know This One</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Rib Lute</p>
+              <p>Your melody runs from one to the next, faster and longer with everybody it touches, until it becomes a Solo. Whoever has heard it hums it, and the humming kills him.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="drums" data-alt="The Bard as War Drums, with Skin Drum: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>War Drums</span> <i>Louder</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Skin Drum</p>
+              <p>You stand in the middle of the crowd and beat. Every wave is wider and harder than the last, the floor shows how far the next one runs, and when the build-up is full everything around you is thrown into the air.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="requiem" data-alt="The Bard as Requiem, with Funeral Violin: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Requiem</span> <i>For Whoever Is Left</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Funeral Violin</p>
+              <p>Whoever dies near you stands up again and sings for you. Every voice makes the others louder, and with eight of them the whole hall hears it.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="gore-class" id="gc-executioner" role="tabpanel" aria-labelledby="gt-executioner" style="--c:#c4081f">
         <h4>Executioner</h4>
-        <p>Whoever is weak enough loses the head at his next touch.</p>
-      </li>
-    </ul>
+        <p class="gore-says">Whoever is weak enough loses the head at his next touch.</p>
+        <div class="gore-specs">
+          <div class="gore-spec" data-spec="axe" data-alt="The Executioner as Headsman, with Headsman's Axe: the model of the game, turning">
+            <h5><button type="button" aria-expanded="true"><span>Headsman</span> <i>One Is Usually Enough</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Headsman's Axe</p>
+              <p>One enormous axe. Every step you walk puts weight behind it, so keep moving, turn around when it glows, and split somebody together with the floor he stands on.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="guillotine" data-alt="The Executioner as Butcher, with Two Cleavers: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Butcher</span> <i>Fresh Meat</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Two Cleavers</p>
+              <p>Get in among them. Hooks drag them to you, cleavers mince what is close, and the more you cut up the faster and hungrier you get.</p>
+            </div>
+          </div>
+          <div class="gore-spec" data-spec="hangman" data-alt="The Executioner as Tormentor, with Barbed Whip: the model of the game, turning">
+            <h5><button type="button" aria-expanded="false"><span>Tormentor</span> <i>He Only Asks Once</i></button></h5>
+            <div class="gore-more">
+              <p class="gore-weapon">Barbed Whip</p>
+              <p>Stay at the end of your whip. Every tool leaves Agony, the ring around them closes, and at ten they scream so loudly that it kills the others.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+        </div>
+      </div>
+    </div>
+    <!-- /gore:heroes -->
 
     <div class="gore-head">
       <h3>Twelve dungeons, nothing shared</h3>
-      <p>No two of them have a monster, a task or a boss in common. Each one has its own way of killing you.</p>
+      <p>No two of them have a monster, a task or a boss in common. Every difficulty has four dungeons of its own, and past the last one lies the Limitless.</p>
     </div>
-    <div class="gore-places">
-      <figure>
-        <video src="img/gore-cathedral.mp4" poster="img/gore-cathedral.webp" width="960" height="540" preload="none" muted loop playsinline aria-label="Gameplay: a paladin fights in a dark flooded church under a round stained glass window"></video>
-        <figcaption>
-          <h4>The Drowned Cathedral</h4>
-          <p>The water rises and falls. One of the statues weeps blood. Touch the wrong one and it wakes up.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <video src="img/gore-carnival.mp4" poster="img/gore-carnival.webp" width="960" height="540" preload="none" muted loop playsinline aria-label="Gameplay: a hunter dodges burning hoops in a circus ring while the Ringmaster watches"></video>
-        <figcaption>
-          <h4>The Red Carnival</h4>
-          <p>There is an audience. Stand still for too long and it throws knives.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <video src="img/gore-leviathan.mp4" poster="img/gore-leviathan.webp" width="960" height="540" preload="none" muted loop playsinline aria-label="Gameplay: an executioner fights a giant beating heart on a floor of dark flesh"></video>
-        <figcaption>
-          <h4>The Leviathan</h4>
-          <p>A beast that swallowed a city. The street lamps inside it still burn.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <video src="img/gore-war.mp4" poster="img/gore-war.webp" width="960" height="540" preload="none" muted loop playsinline aria-label="Gameplay: a shaman calls lightning on a battlefield of mud, trenches and burning ground"></video>
-        <figcaption>
-          <h4>The Endless War</h4>
-          <p>Two armies, long dead, still fighting. The trenches are safe. They know that too.</p>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="gore-rest">
-      <p>And eight more</p>
-      <ul>
-        <li>Plague Marsh</li>
-        <li>The Frozen Crypt</li>
-        <li>The Burning Abbey</li>
-        <li>The Hollow Asylum</li>
-        <li>The Abattoir</li>
-        <li>The Garden of Thorns</li>
-        <li>The Waste of Bones</li>
-        <li>The Broken Heaven</li>
-      </ul>
-    </div>
-
-
-    <div class="gore-head"><h3>Sometimes the hall lets go</h3><p>Rarely, and never twice in a row, the world itself gives way. Nothing is laid over the picture. The stones do it.</p></div>
-    <div class="gore-dreams">
-      <figure>
-        <img class="dream" src="img/gore-dream-death-still.webp" data-live="img/gore-dream-death.webp" alt="Gameplay: the stone hall winds round the hero in a red and amber spiral." width="384" height="216" loading="lazy">
-        <figcaption><h4>When a hero dies</h4><p>The hall turns round the body and runs down a drain. Everything in it sheds echoes.</p></figcaption>
-      </figure>
-      <figure>
-        <img class="dream" src="img/gore-dream-seal-still.webp" data-live="img/gore-dream-seal.webp" alt="Gameplay: a hero stands in a marsh while the ground around them swirls like oil in orange and blue." width="384" height="216" loading="lazy">
-        <figcaption><h4>On the blue seal</h4><p>While you stand on it, the floor runs like oil and winds towards you. Step off and it drains.</p></figcaption>
-      </figure>
-      <figure>
-        <img class="dream" src="img/gore-dream-stairs-still.webp" data-live="img/gore-dream-stairs.webp" alt="Gameplay: the walls and floor of a hall pour round the hero in a blue and orange whirl." width="384" height="216" loading="lazy">
-        <figcaption><h4>On the stairs</h4><p>The hall you leave pours down a turning well. The next one locks together out of it.</p></figcaption>
-      </figure>
-      <figure>
-        <img class="dream" src="img/gore-dream-kneel-still.webp" data-live="img/gore-dream-kneel.webp" alt="Gameplay: the floor of a church is laced with a pink and violet cobweb of glowing joints." width="400" height="225" loading="lazy">
-        <figcaption><h4>Where a relic lands</h4><p>The joints of the floor turn into a cobweb of glass, and the floor sinks a little towards it.</p></figcaption>
-      </figure>
-    </div>
-
-    <div class="gore-row">
-      <img src="img/gore-empress.webp" alt="Gameplay: the Pale Empress stands in a spiral of burning shots while a barbarian splits the floor in front of her" width="1280" height="720" loading="lazy">
-      <div>
-        <h3>Take what the boss wore</h3>
-        <p>The Pale Empress does not aim at you. She fills the room and lets you find the gap.</p>
-        <p>Every boss carries armor made for your specialization. Levels, skills, talents and gear stay with your hero from run to run, from level 1 to 100.</p>
+    <!-- gore:places -->
+    <div class="gore-descent">
+      <div class="gore-tiers" role="tablist" aria-label="Difficulties">
+        <button type="button" role="tab" data-tier="0" aria-selected="true">Normal</button>
+        <button type="button" role="tab" data-tier="1" aria-selected="false">Nightmare</button>
+        <button type="button" role="tab" data-tier="2" aria-selected="false">Hell</button>
+        <button type="button" role="tab" data-tier="3" aria-selected="false">The Limitless</button>
+      </div>
+      <div class="gore-view">
+        <div class="gore-screen">
+          <div class="gore-frame"><video width="1600" height="900" preload="none" muted loop playsinline></video><img alt="" width="1600" height="900" hidden></div>
+          <div class="gore-shots" role="group" aria-label="Films and pictures of this place"></div>
+        </div>
+        <div class="gore-list">
+        <section class="gore-tier" data-tier="0" aria-label="Normal">
+          <article class="gore-place" data-place="cathedral">
+            <h4><button type="button" aria-expanded="false"><span>The Drowned Cathedral</span> <i>Where the King fell, and got up again.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Tide.</b> The water rises and falls. High water slows you, only the pale steps stay dry. At its height a wave comes, and then only one lane is dry.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>The Fallen King</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/cathedral.mp4" data-poster="img/gore/place/cathedral.webp" data-thumb="img/gore/place/cathedral-t.webp" data-label="In the halls" data-alt="Gameplay, The Drowned Cathedral: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/cathedral-boss.mp4" data-poster="img/gore/place/cathedral-boss.webp" data-thumb="img/gore/place/cathedral-boss-t.webp" data-label="The Fallen King" data-alt="Gameplay, The Drowned Cathedral: The Fallen King"></li>
+              <li data-kind="still" data-src="img/gore/place/cathedral-0.webp" data-thumb="img/gore/place/cathedral-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Drowned Cathedral: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/cathedral-1.webp" data-thumb="img/gore/place/cathedral-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Drowned Cathedral: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/cathedral-boss-0.webp" data-thumb="img/gore/place/cathedral-boss-0-t.webp" data-label="The Fallen King" data-alt="Gameplay, The Drowned Cathedral: The Fallen King"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="gallows">
+            <h4><button type="button" aria-expanded="false"><span>The Gallows Wood</span> <i>He hanged them where they stood.</i></button></h4>
+            <div class="gore-more">
+              <p><b>Timber.</b> Every great oak can be felled. Stand beside one and it falls away from you, a roll into it fells it at once. It crushes whoever lies under it, and the trunk stays as a wall.</p>
+              <p class="gore-end">4 wings, 4 bosses. At the end: <b>The First Hanged</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/gallows.mp4" data-poster="img/gore/place/gallows.webp" data-thumb="img/gore/place/gallows-t.webp" data-label="In the halls" data-alt="Gameplay, The Gallows Wood: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/gallows-boss.mp4" data-poster="img/gore/place/gallows-boss.webp" data-thumb="img/gore/place/gallows-boss-t.webp" data-label="The First Hanged" data-alt="Gameplay, The Gallows Wood: The First Hanged"></li>
+              <li data-kind="still" data-src="img/gore/place/gallows-0.webp" data-thumb="img/gore/place/gallows-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Gallows Wood: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/gallows-1.webp" data-thumb="img/gore/place/gallows-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Gallows Wood: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/gallows-boss-0.webp" data-thumb="img/gore/place/gallows-boss-0-t.webp" data-label="The First Hanged" data-alt="Gameplay, The Gallows Wood: The First Hanged"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="crypt">
+            <h4><button type="button" aria-expanded="false"><span>The Frozen Crypt</span> <i>They were buried alive. The cold kept them that way.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Cold.</b> It lives in the passages, where the wind goes. A fire warms you, and the warmth stays with you for a few seconds. Go from fire to fire.</p>
+              <p class="gore-end">4 wings, 4 bosses. At the end: <b>The Pale Empress</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/crypt.mp4" data-poster="img/gore/place/crypt.webp" data-thumb="img/gore/place/crypt-t.webp" data-label="In the halls" data-alt="Gameplay, The Frozen Crypt: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/crypt-boss.mp4" data-poster="img/gore/place/crypt-boss.webp" data-thumb="img/gore/place/crypt-boss-t.webp" data-label="The Pale Empress" data-alt="Gameplay, The Frozen Crypt: The Pale Empress"></li>
+              <li data-kind="still" data-src="img/gore/place/crypt-0.webp" data-thumb="img/gore/place/crypt-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Frozen Crypt: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/crypt-1.webp" data-thumb="img/gore/place/crypt-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Frozen Crypt: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/crypt-boss-0.webp" data-thumb="img/gore/place/crypt-boss-0-t.webp" data-label="The Pale Empress" data-alt="Gameplay, The Frozen Crypt: The Pale Empress"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="abbey">
+            <h4><button type="button" aria-expanded="false"><span>The Burning Abbey</span> <i>The monks still sing. The fire knows the words.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Furnace.</b> Iron grates lie across the floor. They glow, then fire blows out of them, one row after another. Stand between two rows. It burns the horde as well as you.</p>
+              <p class="gore-end">6 wings, 6 bosses. At the end: <b>The Burning Abbot</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/abbey.mp4" data-poster="img/gore/place/abbey.webp" data-thumb="img/gore/place/abbey-t.webp" data-label="In the halls" data-alt="Gameplay, The Burning Abbey: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/abbey-boss.mp4" data-poster="img/gore/place/abbey-boss.webp" data-thumb="img/gore/place/abbey-boss-t.webp" data-label="The Burning Abbot" data-alt="Gameplay, The Burning Abbey: The Burning Abbot"></li>
+              <li data-kind="still" data-src="img/gore/place/abbey-0.webp" data-thumb="img/gore/place/abbey-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Burning Abbey: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/abbey-1.webp" data-thumb="img/gore/place/abbey-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Burning Abbey: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/abbey-boss-0.webp" data-thumb="img/gore/place/abbey-boss-0-t.webp" data-label="The Burning Abbot" data-alt="Gameplay, The Burning Abbey: The Burning Abbot"></li>
+            </ul>
+          </article>
+        </section>
+        <section class="gore-tier" data-tier="1" aria-label="Nightmare">
+          <article class="gore-place" data-place="asylum">
+            <h4><button type="button" aria-expanded="false"><span>The Hollow Asylum</span> <i>Nobody was ever cured here.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Doors.</b> Doors stand in the middle of the rooms. Walk through one and you come out of the other one with the same sign. So do they. Now and then the signs change.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>Patient Nobody</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/asylum.mp4" data-poster="img/gore/place/asylum.webp" data-thumb="img/gore/place/asylum-t.webp" data-label="In the halls" data-alt="Gameplay, The Hollow Asylum: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/asylum-boss.mp4" data-poster="img/gore/place/asylum-boss.webp" data-thumb="img/gore/place/asylum-boss-t.webp" data-label="Patient Nobody" data-alt="Gameplay, The Hollow Asylum: Patient Nobody"></li>
+              <li data-kind="still" data-src="img/gore/place/asylum-0.webp" data-thumb="img/gore/place/asylum-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Hollow Asylum: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/asylum-1.webp" data-thumb="img/gore/place/asylum-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Hollow Asylum: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/asylum-boss-0.webp" data-thumb="img/gore/place/asylum-boss-0-t.webp" data-label="Patient Nobody" data-alt="Gameplay, The Hollow Asylum: Patient Nobody"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="carnival">
+            <h4><button type="button" aria-expanded="false"><span>The Red Carnival</span> <i>The show cannot end.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Audience.</b> Something sits in the dark and watches. The lights at your feet show how much it likes you. Kill, move and escape narrowly, and it throws coins and roses. Stand around, and it throws bottles and knives.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>The Ringmaster</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/carnival.mp4" data-poster="img/gore/place/carnival.webp" data-thumb="img/gore/place/carnival-t.webp" data-label="In the halls" data-alt="Gameplay, The Red Carnival: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/carnival-boss.mp4" data-poster="img/gore/place/carnival-boss.webp" data-thumb="img/gore/place/carnival-boss-t.webp" data-label="The Ringmaster" data-alt="Gameplay, The Red Carnival: The Ringmaster"></li>
+              <li data-kind="still" data-src="img/gore/place/carnival-0.webp" data-thumb="img/gore/place/carnival-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Red Carnival: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/carnival-1.webp" data-thumb="img/gore/place/carnival-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Red Carnival: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/carnival-boss-0.webp" data-thumb="img/gore/place/carnival-boss-0-t.webp" data-label="The Ringmaster" data-alt="Gameplay, The Red Carnival: The Ringmaster"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="warfield">
+            <h4><button type="button" aria-expanded="false"><span>The Endless War</span> <i>Nobody remembers who won.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Barrage.</b> Shells fall in rows that walk across the field. Whoever stands in a trench is safe. So are they.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>The Headless Marshal</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/warfield.mp4" data-poster="img/gore/place/warfield.webp" data-thumb="img/gore/place/warfield-t.webp" data-label="In the halls" data-alt="Gameplay, The Endless War: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/warfield-boss.mp4" data-poster="img/gore/place/warfield-boss.webp" data-thumb="img/gore/place/warfield-boss-t.webp" data-label="The Headless Marshal" data-alt="Gameplay, The Endless War: The Headless Marshal"></li>
+              <li data-kind="still" data-src="img/gore/place/warfield-0.webp" data-thumb="img/gore/place/warfield-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Endless War: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/warfield-1.webp" data-thumb="img/gore/place/warfield-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Endless War: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/warfield-boss-0.webp" data-thumb="img/gore/place/warfield-boss-0-t.webp" data-label="The Headless Marshal" data-alt="Gameplay, The Endless War: The Headless Marshal"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="leviathan">
+            <h4><button type="button" aria-expanded="false"><span>The Leviathan</span> <i>It swallowed a city. It is still hungry.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Heartbeat.</b> The beast has a heart, and you hear it. With every beat the flesh heaves and throws whoever stands on it. Bone stays still.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>The Heart of the Beast</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/leviathan.mp4" data-poster="img/gore/place/leviathan.webp" data-thumb="img/gore/place/leviathan-t.webp" data-label="In the halls" data-alt="Gameplay, The Leviathan: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/leviathan-boss.mp4" data-poster="img/gore/place/leviathan-boss.webp" data-thumb="img/gore/place/leviathan-boss-t.webp" data-label="The Heart of the Beast" data-alt="Gameplay, The Leviathan: The Heart of the Beast"></li>
+              <li data-kind="still" data-src="img/gore/place/leviathan-0.webp" data-thumb="img/gore/place/leviathan-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Leviathan: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/leviathan-1.webp" data-thumb="img/gore/place/leviathan-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Leviathan: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/leviathan-boss-0.webp" data-thumb="img/gore/place/leviathan-boss-0-t.webp" data-label="The Heart of the Beast" data-alt="Gameplay, The Leviathan: The Heart of the Beast"></li>
+            </ul>
+          </article>
+        </section>
+        <section class="gore-tier" data-tier="2" aria-label="Hell">
+          <article class="gore-place" data-place="abattoir">
+            <h4><button type="button" aria-expanded="false"><span>The Abattoir</span> <i>Everything here is fresh.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Belts.</b> The floor moves. Belts carry whoever stands on them to the grinders. The grinders do not ask who it is.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>The Quarterer</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/abattoir.mp4" data-poster="img/gore/place/abattoir.webp" data-thumb="img/gore/place/abattoir-t.webp" data-label="In the halls" data-alt="Gameplay, The Abattoir: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/abattoir-boss.mp4" data-poster="img/gore/place/abattoir-boss.webp" data-thumb="img/gore/place/abattoir-boss-t.webp" data-label="The Quarterer" data-alt="Gameplay, The Abattoir: The Quarterer"></li>
+              <li data-kind="still" data-src="img/gore/place/abattoir-0.webp" data-thumb="img/gore/place/abattoir-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Abattoir: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/abattoir-1.webp" data-thumb="img/gore/place/abattoir-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Abattoir: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/abattoir-boss-0.webp" data-thumb="img/gore/place/abattoir-boss-0-t.webp" data-label="The Quarterer" data-alt="Gameplay, The Abattoir: The Quarterer"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="garden">
+            <h4><button type="button" aria-expanded="false"><span>The Garden of Thorns</span> <i>Everything here was planted alive.</i></button></h4>
+            <div class="gore-more">
+              <p><b>What You Sow.</b> Where blood falls, thorns grow. The garden drinks every few seconds, and where the most blood is, it grows. Monsters get caught in it too.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>The First Tree</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/garden.mp4" data-poster="img/gore/place/garden.webp" data-thumb="img/gore/place/garden-t.webp" data-label="In the halls" data-alt="Gameplay, The Garden of Thorns: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/garden-boss.mp4" data-poster="img/gore/place/garden-boss.webp" data-thumb="img/gore/place/garden-boss-t.webp" data-label="The First Tree" data-alt="Gameplay, The Garden of Thorns: The First Tree"></li>
+              <li data-kind="still" data-src="img/gore/place/garden-0.webp" data-thumb="img/gore/place/garden-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Garden of Thorns: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/garden-1.webp" data-thumb="img/gore/place/garden-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Garden of Thorns: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/garden-boss-0.webp" data-thumb="img/gore/place/garden-boss-0-t.webp" data-label="The First Tree" data-alt="Gameplay, The Garden of Thorns: The First Tree"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="waste">
+            <h4><button type="button" aria-expanded="false"><span>The Waste of Bones</span> <i>Even the wind is thirsty.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Worm Below.</b> It hears every step on the sand. When the ground trembles, get onto stone. It eats whoever is still walking.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>The Worm Below</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/waste.mp4" data-poster="img/gore/place/waste.webp" data-thumb="img/gore/place/waste-t.webp" data-label="In the halls" data-alt="Gameplay, The Waste of Bones: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/waste-boss.mp4" data-poster="img/gore/place/waste-boss.webp" data-thumb="img/gore/place/waste-boss-t.webp" data-label="The Worm Below" data-alt="Gameplay, The Waste of Bones: The Worm Below"></li>
+              <li data-kind="still" data-src="img/gore/place/waste-0.webp" data-thumb="img/gore/place/waste-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Waste of Bones: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/waste-1.webp" data-thumb="img/gore/place/waste-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Waste of Bones: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/waste-boss-0.webp" data-thumb="img/gore/place/waste-boss-0-t.webp" data-label="The Worm Below" data-alt="Gameplay, The Waste of Bones: The Worm Below"></li>
+            </ul>
+          </article>
+          <article class="gore-place" data-place="heaven">
+            <h4><button type="button" aria-expanded="false"><span>The Broken Heaven</span> <i>This is where it all fell from.</i></button></h4>
+            <div class="gore-more">
+              <p><b>The Gaze.</b> An eye opens in the sky, and its light comes for you. What it sees burns, monsters too. In the shadow of a pillar it loses you.</p>
+              <p class="gore-end">3 wings, 3 bosses. At the end: <b>The Morning Star</b></p>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/heaven.mp4" data-poster="img/gore/place/heaven.webp" data-thumb="img/gore/place/heaven-t.webp" data-label="In the halls" data-alt="Gameplay, The Broken Heaven: a fight in its halls"></li>
+              <li data-kind="film" data-src="img/gore/place/heaven-boss.mp4" data-poster="img/gore/place/heaven-boss.webp" data-thumb="img/gore/place/heaven-boss-t.webp" data-label="The Morning Star" data-alt="Gameplay, The Broken Heaven: The Morning Star"></li>
+              <li data-kind="still" data-src="img/gore/place/heaven-0.webp" data-thumb="img/gore/place/heaven-0-t.webp" data-label="In the halls" data-alt="Gameplay, The Broken Heaven: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/heaven-1.webp" data-thumb="img/gore/place/heaven-1-t.webp" data-label="In the halls" data-alt="Gameplay, The Broken Heaven: a fight in its halls"></li>
+              <li data-kind="still" data-src="img/gore/place/heaven-boss-0.webp" data-thumb="img/gore/place/heaven-boss-0-t.webp" data-label="The Morning Star" data-alt="Gameplay, The Broken Heaven: The Morning Star"></li>
+            </ul>
+          </article>
+        </section>
+        <section class="gore-tier" data-tier="3" aria-label="The Limitless">
+          <article class="gore-place gore-wild" data-place="limitless">
+            <div class="gore-wild-name">
+              <h4>The Limitless</h4>
+              <p>Past the last dungeon there are no walls.</p>
+            </div>
+            <div class="gore-wild-cols">
+              <div>
+                <h5>One world, no end</h5>
+                <p>An open world for heroes who have finished the Broken Heaven. It gets more dangerous with every minute and with every step away from where you began.</p>
+                <p>Altars, nests, hoards and boss seals lie along the way. Now and then a red moon rises, and a boss comes looking for you.</p>
+              </div>
+              <div>
+                <h5>Twelve countries</h5>
+                <ul class="gore-lands"><li>The Drowned Parish</li><li>The Hanging Wood</li><li>The White Graves</li><li>The Ashlands</li><li>The Sickfields</li><li>The Fairground</li><li>No Man’s Land</li><li>The Living Shore</li><li>The Red Pens</li><li>The Thornwild</li><li>The Bone Desert</li><li>The Fallen Sky</li></ul>
+              </div>
+              <div class="gore-wild-oath">
+                <h5>Or swear the hardcore oath</h5>
+                <p>One life. When it ends, we bury the hero and the gear. Only the talents stay.</p>
+              </div>
+            </div>
+            <ul class="gore-media" hidden>
+              <li data-kind="film" data-src="img/gore/place/limitless-1.mp4" data-poster="img/gore/place/limitless-1.webp" data-thumb="img/gore/place/limitless-1-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+              <li data-kind="still" data-src="img/gore/place/limitless-1-0.webp" data-thumb="img/gore/place/limitless-1-0-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+              <li data-kind="still" data-src="img/gore/place/limitless-1-1.webp" data-thumb="img/gore/place/limitless-1-1-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+              <li data-kind="film" data-src="img/gore/place/limitless-2.mp4" data-poster="img/gore/place/limitless-2.webp" data-thumb="img/gore/place/limitless-2-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+              <li data-kind="still" data-src="img/gore/place/limitless-2-0.webp" data-thumb="img/gore/place/limitless-2-0-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+              <li data-kind="still" data-src="img/gore/place/limitless-2-1.webp" data-thumb="img/gore/place/limitless-2-1-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+              <li data-kind="film" data-src="img/gore/place/limitless-3.mp4" data-poster="img/gore/place/limitless-3.webp" data-thumb="img/gore/place/limitless-3-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+              <li data-kind="still" data-src="img/gore/place/limitless-3-0.webp" data-thumb="img/gore/place/limitless-3-0-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+              <li data-kind="still" data-src="img/gore/place/limitless-3-1.webp" data-thumb="img/gore/place/limitless-3-1-t.webp" data-label="The Limitless" data-alt="Gameplay, the Limitless: The Limitless"></li>
+            </ul>
+          </article>
+        </section>
+        </div>
       </div>
     </div>
+    <!-- /gore:places -->
 
-    <div class="gore-row gore-limitless">
-      <img class="dream" src="img/gore-dream-pour-still.webp" data-live="img/gore-dream-pour.webp" alt="Gameplay: a cracked, icy blue stone floor spreads over orange earth beneath the hero." width="480" height="270" loading="lazy">
-      <div>
-        <h3>Past the last dungeon, the Limitless</h3>
-        <p>An endless open world of twelve kinds of country, for heroes who have finished the Broken Heaven. One life per run.</p>
-        <p>When you cross into a new country, its ground runs over the old one.</p>
-      </div>
-    </div>
-
-    <div class="gore-oath">
-      <h3>Or swear the hardcore oath</h3>
-      <p>One life. When it ends, we bury the hero and the gear. Only the talents stay.</p>
+    <div class="gore-loot">
+      <h3>Take what the boss wore</h3>
+      <p>Every boss carries armor made for your specialization. Levels, skills, talents and gear stay with your hero from run to run, from level 1 to 100.</p>
     </div>
 
     <dl class="gore-facts">
@@ -378,22 +995,6 @@
     new IntersectionObserver(([e]) => { if (e.isIntersecting) life.play().catch(() => {}); else life.pause(); }, { threshold: .2 }).observe(life);
   }
 
-  // The Gorequiem films play only while they are on screen. With reduced motion, their stills stay.
-  // "Hold the world still" (gore.js) stops them too, and lets them go on when it is released.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const still = () => document.documentElement.dataset.goreStill === '1';
-    const seen = new Set();
-    const films = new IntersectionObserver(es => {
-      for (const e of es) {
-        if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
-        if (e.isIntersecting && !still()) e.target.play().catch(() => {}); else e.target.pause();
-      }
-    }, { threshold: .25 });
-    const all = document.querySelectorAll('.gore-places video');
-    for (const film of all) films.observe(film);
-    document.addEventListener('gore:still', () => { for (const film of all) if (seen.has(film) && !still()) film.play().catch(() => {}); else film.pause(); });
-  }
-
   // The rail on the right replaces the browser's scroll bar: click a name, or drag the handle.
   const rail = document.querySelector('.rail');
   if (getComputedStyle(rail).display !== 'none') {
@@ -463,7 +1064,7 @@
   }
 </script>
 <!-- Raise both numbers (here and at style.css) whenever one of the two files changes, or a returning visitor gets the new page with an old file. -->
-<script src="gore.js?v=5" defer></script>
+<script src="gore.js?v=8" defer></script>
 
 </body>
 </html>

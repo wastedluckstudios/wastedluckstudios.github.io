@@ -176,122 +176,102 @@ a { color: inherit; text-underline-offset: .2em; }
 .gore-links a { padding: 10px 22px 12px; background: #6d1414; color: #fff4d8; line-height: 1; text-decoration: none; box-shadow: inset 0 0 0 2px #a8322a; }
 .gore-links a:hover { background: #8c1c1a; }
 
+/* the trailer: it waits as one picture, and plays with its sound when somebody asks for it */
+.gore-trailer { position: relative; max-width: 1080px; margin: 64px auto 0; aspect-ratio: 16 / 9; background: #070605; box-shadow: 0 0 0 1px rgb(255 244 216 / .14), 0 30px 90px rgb(0 0 0 / .65); }
+.gore-trailer video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gore-play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; background: rgb(0 0 0 / .16); cursor: pointer; }
+.gore-play[hidden] { display: none; }
+.gore-play::before { content: ""; grid-area: 1 / 1; width: 104px; height: 104px; background: rgb(8 6 5 / .74); box-shadow: 0 0 0 2px #fff4d8; transition: background .15s; }
+.gore-play::after { content: ""; grid-area: 1 / 1; margin-left: 8px; border: solid transparent; border-width: 20px 0 20px 32px; border-left-color: #fff4d8; }
+.gore-play:hover::before, .gore-play:focus-visible::before { background: #b32a1c; }
+.gore-play:focus-visible { outline: 2px solid #e2b25c; outline-offset: 3px; }
+
 .gore-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 56px; align-items: end; margin-top: 136px; }
-.gore-cast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 48px; padding: 0; list-style: none; }
-.gore-cast img { width: 100%; image-rendering: pixelated; }
-.gore-cast p, .gore-places p { margin-top: 8px; }
+/* ---- the hall of heroes: seventeen icons in a row, one stage under them ---- */
+.gore-hall { margin-top: 44px; }
+.gore-roster { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 8px; }
+.gore-roster button { position: relative; aspect-ratio: 1; padding: 0; border: 0; background: #0c0a09; cursor: pointer; }
+.gore-roster img { display: block; width: 100%; height: 100%; filter: saturate(.6) brightness(.72); transition: filter .15s; }
+.gore-roster button::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px rgb(255 244 216 / .13); pointer-events: none; }
+.gore-roster button:hover img, .gore-roster button:focus-visible img { filter: saturate(.9) brightness(.95); }
+.gore-roster button[aria-selected="true"] img { filter: none; }
+.gore-roster button[aria-selected="true"]::after { box-shadow: inset 0 0 0 3px var(--c), 0 0 26px -6px var(--c); }
+.gore-roster button:focus-visible, .gore-spec button:focus-visible, .gore-place button:focus-visible, .gore-tiers button:focus-visible, .gore-shots button:focus-visible { outline: 2px solid #e2b25c; outline-offset: 3px; }
+.gore-roster span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.gore-places { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 40px; margin-top: 48px; }
-.gore-places video { display: block; width: 100%; height: auto; }
-.gore-places figcaption { margin-top: 18px; }
+.gore-stage { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 24px 64px; align-items: center; margin-top: 20px; }
+.gore-turn { position: relative; }
+.gore-turn video { display: block; width: 100%; height: auto; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; --sides: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); --ends: linear-gradient(to bottom, #000 80%, transparent 97%); -webkit-mask-image: var(--sides), var(--ends); mask-image: var(--sides), var(--ends); -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* the plate he stands on ends softly in the black page, on both sides and below */
+.gore-turn.held video { cursor: grabbing; }
+.gore-hint { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 18px; line-height: 1; color: #6f675c; pointer-events: none; }
+.gore-class h4 { font-size: 64px; line-height: 1; color: color-mix(in srgb, var(--c) 62%, #fff4d8); }
+.gore-says { max-width: 26em; margin-top: 12px; font-size: 26px; line-height: 1.25; color: #fff4d8; }
+.gore-specs { margin-top: 26px; border-top: 2px solid #2b1714; }
+.gore-spec { border-bottom: 2px solid #2b1714; }
+.gore-spec h5, .gore-place h4 { font: inherit; }
+.gore-spec button, .gore-place button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; width: 100%; padding: 11px 0 12px 18px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.gore-spec button span, .gore-place button span { font: 400 34px/1.05 Consent, serif; color: #a59a88; }
+.gore-spec button i, .gore-place button i { font-style: normal; font-size: 21px; line-height: 1.2; color: #8f8576; }
+.gore-spec button:hover span, .gore-place button:hover span { color: #fff4d8; }
+.gore-spec.on, .gore-place.on { box-shadow: inset 3px 0 0 var(--c, #ef4f3c); }
+.gore-spec.on button span, .gore-place.on button span { color: #e2b25c; }
+.gore-spec.on button i, .gore-place.on button i { color: #cfc2ae; }
+.gore-more { padding: 0 0 16px 18px; font-size: 22px; line-height: 1.3; }
+.gore-more p + p { margin-top: 8px; }
+.gore-weapon { color: #e2b25c; }
+.gore-more b { font-weight: 400; color: #fff4d8; }
+.gore-js .gore-class:not(.on), .gore-js .gore-spec:not(.on) .gore-more, .gore-js .gore-place:not(.on) .gore-more, .gore-js .gore-tier:not(.on) { display: none; }
+html:not(.gore-js) .gore-class + .gore-class { margin-top: 40px; }
+html:not(.gore-js) :is(.gore-screen, .gore-tiers) { display: none; }
 
-/* the eight dungeons without a film: their names only, like a row of doors */
-.gore-rest { margin-top: 72px; text-align: center; }
-.gore-rest p { color: #8f8576; }
-.gore-rest ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; max-width: 980px; margin: 10px auto 0; padding: 0; list-style: none; }
-.gore-rest li { font: 400 32px/1.2 Consent, serif; color: #e2b25c; white-space: nowrap; }
+/* ---- the descent: three difficulties and the Limitless, one screen, the four places beside it ---- */
+.gore-descent { margin-top: 36px; }
+.gore-tiers { display: flex; flex-wrap: wrap; gap: 0 10px; border-bottom: 2px solid #2b1714; }
+.gore-tiers button { margin-bottom: -2px; padding: 8px 22px 12px; border: 0; border-bottom: 3px solid transparent; background: none; color: #8f8576; font: 400 36px/1 Consent, serif; cursor: pointer; }
+.gore-tiers button:hover { color: #fff4d8; }
+.gore-tiers button[aria-selected="true"] { border-color: #ef4f3c; color: #fff4d8; }
+.gore-view { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 28px 48px; align-items: start; margin-top: 24px; }
+.gore-frame { position: relative; aspect-ratio: 16 / 9; background: #070605; box-shadow: 0 0 0 1px rgb(255 244 216 / .14); }
+.gore-frame :is(video, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.gore-frame [hidden] { display: none; }
+.gore-shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.gore-shots button { position: relative; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #0c0a09; cursor: pointer; }
+.gore-shots img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .62; transition: opacity .15s; }
+.gore-shots button:hover img { opacity: .85; }
+.gore-shots button[aria-pressed="true"] img { opacity: 1; }
+.gore-shots button[aria-pressed="true"] { box-shadow: 0 0 0 2px #e2b25c; }
+.gore-shots button[data-kind="film"]::after { content: ""; position: absolute; left: 7px; bottom: 7px; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: #fff4d8; filter: drop-shadow(0 0 3px #000); }
+.gore-label { margin-top: 10px; font-size: 20px; line-height: 1.2; color: #8f8576; }
+.gore-list { border-top: 2px solid #2b1714; }
+.gore-place { border-bottom: 2px solid #2b1714; }
+.gore-end { color: #a59a88; }
 
-/* every edge of a picture sinks softly into the black page: one fade across, one down */
-.gore-cast img { --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .16) 3%, rgb(0 0 0 / .52) 7%, rgb(0 0 0 / .86) 11%, #000 15%, #000 85%, rgb(0 0 0 / .86) 89%, rgb(0 0 0 / .52) 93%, rgb(0 0 0 / .16) 97%, transparent); --ends: linear-gradient(to bottom, transparent, rgb(0 0 0 / .45) 2%, rgb(0 0 0 / .8) 4.5%, #000 8%, #000 80%, rgb(0 0 0 / .72) 87%, rgb(0 0 0 / .3) 94%, transparent); }
-.gore-places video { --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .16) 2%, rgb(0 0 0 / .52) 5%, rgb(0 0 0 / .86) 8%, #000 11%, #000 89%, rgb(0 0 0 / .86) 92%, rgb(0 0 0 / .52) 95%, rgb(0 0 0 / .16) 98%, transparent); --ends: linear-gradient(to bottom, transparent, rgb(0 0 0 / .16) 3%, rgb(0 0 0 / .52) 7%, rgb(0 0 0 / .86) 12%, #000 16%, #000 82%, rgb(0 0 0 / .86) 87%, rgb(0 0 0 / .52) 92%, rgb(0 0 0 / .16) 97%, transparent); }
-.gore-row img { --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .16) 2%, rgb(0 0 0 / .52) 5%, rgb(0 0 0 / .86) 8%, #000 11%, #000 89%, rgb(0 0 0 / .86) 92%, rgb(0 0 0 / .52) 95%, rgb(0 0 0 / .16) 98%, transparent); --ends: linear-gradient(to bottom, transparent, rgb(0 0 0 / .28) 2%, rgb(0 0 0 / .72) 5%, #000 9%, #000 80%, rgb(0 0 0 / .78) 87%, rgb(0 0 0 / .38) 93%, transparent); }
-.gore-cast img, .gore-places video, .gore-row img { -webkit-mask-image: var(--sides), var(--ends); mask-image: var(--sides), var(--ends); -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* The Limitless is no dungeon and is not laid out like one: one wide picture with its name on it, three columns below. */
+.gore-view.wild { display: block; position: relative; }
+.gore-view.wild .gore-frame { aspect-ratio: 21 / 9; }
+.gore-view.wild .gore-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(5 4 4 / .84), rgb(5 4 4 / .4) 36%, transparent 60%); pointer-events: none; }
+.gore-view.wild .gore-shots { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.gore-view.wild .gore-label { display: none; }
+.gore-view.wild .gore-list { margin-top: 28px; border-top: 0; }
+.gore-wild, .gore-wild.on { border-bottom: 0; box-shadow: none; }
+.gore-js .gore-wild-name { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; aspect-ratio: 21 / 9; padding: 0 0 36px 44px; pointer-events: none; }
+.gore-wild-name h4 { font: 400 88px/1 Consent, serif; color: #fff4d8; text-shadow: 0 2px 20px #000; }
+.gore-wild-name p { margin-top: 8px; font-size: 26px; line-height: 1.2; color: #e9dcc4; text-shadow: 0 1px 10px #000; }
+.gore-wild-cols { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 28px 44px; }
+.gore-wild-cols > div { padding-top: 16px; border-top: 2px solid #2b1714; font-size: 22px; line-height: 1.3; }
+.gore-wild-cols h5 { margin-bottom: 10px; font: 400 32px/1.05 Consent, serif; color: #e2b25c; }
+.gore-wild-cols p + p { margin-top: 8px; }
+.gore-lands { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 0; list-style: none; color: #a59a88; font-size: 20px; }
+.gore-wild-cols > .gore-wild-oath { border-top-color: #8a261c; }
+.gore-wild-oath h5 { color: #ef4f3c; }
+.gore-wild-oath p { font-size: 24px; color: #fff4d8; text-wrap: balance; }
+html:not(.gore-js) .gore-wild-name { margin-bottom: 16px; }
+html:not(.gore-js) .gore-view { grid-template-columns: 1fr; }
+html:not(.gore-js) .gore-tier + .gore-tier { margin-top: 28px; }
 
-/* the world lets go: real captures of the game, one big film beside a column of three small ones */
-.gore-dreams { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 36px 40px; align-items: start; margin-top: 48px; }
-.gore-dreams figure { margin: 0; min-width: 0; }
-.gore-dreams figure:first-child { grid-column: 1; grid-row: 1 / span 3; }
-.gore-dreams figure:not(:first-child) { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: center; }
-.gore-dreams figure:first-child figcaption { margin-top: 18px; }
-.gore-dreams figure:first-child p { margin-top: 8px; }
-.gore-dreams figure:not(:first-child) h4 { font-size: 28px; }
-.gore-dreams figure:not(:first-child) p { margin-top: 6px; font-size: 20px; line-height: 1.3; }
-.gore-limitless .dream { min-width: 0; }
-.dream { display: block; width: 100%; height: auto; image-rendering: pixelated; --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .16) 2%, rgb(0 0 0 / .52) 5%, rgb(0 0 0 / .86) 8%, #000 11%, #000 89%, rgb(0 0 0 / .86) 92%, rgb(0 0 0 / .52) 95%, rgb(0 0 0 / .16) 98%, transparent); --ends: linear-gradient(to bottom, transparent, rgb(0 0 0 / .28) 2%, rgb(0 0 0 / .72) 5%, #000 9%, #000 80%, rgb(0 0 0 / .78) 87%, rgb(0 0 0 / .38) 93%, transparent); -webkit-mask-image: var(--sides), var(--ends); mask-image: var(--sides), var(--ends); -webkit-mask-composite: source-in; mask-composite: intersect; }
-
-/* the king's hall lets go: a canvas over the key art, unseen while it rests (gore.js) */
-/* The hall lets go: a canvas laid exactly over the key art. king.js sets its box. */
-.gore-key { position: relative; }
-
-.gore-key canvas.gore-dream {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: block;
-  margin: 0;
-  padding: 0;
-  pointer-events: none;
-  image-rendering: pixelated;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gore-key canvas.gore-dream { display: none; }
-}
-
-/* small moments and the switch that holds them (gore.js) */
-/* The switch: a small note under the red links. */
-.gore-still { margin-top: 20px; text-align: center; }
-.gore-still[hidden] { display: none; }
-.gore-still button { padding: 2px 4px; border: 0; background: none; color: #8f8576; font: 20px/1.2 Jersey, sans-serif; cursor: pointer; }
-.gore-still button:hover, .gore-still button:focus-visible { color: #e2b25c; text-decoration: underline; text-underline-offset: .2em; }
-.gore-still button:focus-visible { outline: 2px solid #e2b25c; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .gore-still { display: none; } }
-
-/* Hosts of the echoes. Nothing here changes the layout. */
-#gore-title, .gore-line, .gore-oath h3 { position: relative; isolation: isolate; }
-.gore-cast li { position: relative; }
-
-.gm-echo { position: absolute; margin: 0; pointer-events: none; -webkit-user-select: none; user-select: none; opacity: 0; }
-
-/* 1. The name sheds echoes (behind the name, so it stays crisp). */
-#gore-title img.gm-echo { z-index: -1; top: 0; left: 0; right: 0; margin: 0 auto; animation: gm-shed var(--gm-time) cubic-bezier(.22, .6, .36, 1) var(--gm-delay) both; }
-@keyframes gm-shed {
-  0% { opacity: 0; transform: none; filter: brightness(1.45) hue-rotate(0deg) saturate(1); }
-  12% { opacity: var(--gm-alpha); }
-  100% { opacity: 0; transform: translate(var(--gm-x), var(--gm-y)) scale(var(--gm-scale)); filter: brightness(1.45) hue-rotate(var(--gm-hue)) saturate(1.3); }
-}
-
-/* 2. He got up again. No fill: before and after, the line is just the line. */
-.gore-line span.gm-rise { animation: gm-rise 1.4s cubic-bezier(.3, .7, .3, 1); }
-@keyframes gm-rise {
-  0% { opacity: 0; transform: translateY(.35em); }
-  55% { opacity: 1; transform: translateY(-.07em); }
-  78% { transform: translateY(.02em); }
-  100% { opacity: 1; transform: none; }
-}
-.gore-line span.gm-echo { z-index: -1; animation: gm-lie 2.1s ease-in both; }
-@keyframes gm-lie {
-  0% { opacity: .4; transform: translateY(.35em); }
-  55% { opacity: .28; }
-  100% { opacity: 0; transform: translate(.06em, .44em) skewX(-7deg) scaleY(.86); }
-}
-
-/* 3. A hero stirs. The portraits are solid, so these lie on top, very faint. */
-.gore-cast img.gm-echo { top: 0; left: 0; animation: gm-drift var(--gm-time) ease-in-out var(--gm-delay) both; }
-@keyframes gm-drift {
-  0% { opacity: 0; transform: none; filter: none; }
-  25% { opacity: var(--gm-alpha); }
-  100% { opacity: 0; transform: translate(var(--gm-x), var(--gm-y)) scale(var(--gm-scale)); filter: hue-rotate(var(--gm-hue)) saturate(1.3); }
-}
-
-/* 4. The oath bleeds. */
-.gore-oath h3 .gm-echo { z-index: -1; display: block; top: 0; left: 0; width: 100%; text-align: inherit; text-wrap: inherit; transform-origin: 50% 0; animation: gm-bleed var(--gm-time) cubic-bezier(.45, .05, .7, .6) var(--gm-delay) both; }
-@keyframes gm-bleed {
-  0% { opacity: 0; transform: none; }
-  10% { opacity: var(--gm-alpha); }
-  100% { opacity: 0; transform: translate(var(--gm-x), var(--gm-y)) skewX(var(--gm-skew)) scaleY(var(--gm-scale)); }
-}
-
-.gore-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: center; margin-top: 136px; }
-.gore-row p { margin-top: 18px; }
-
-.gore-oath { margin-top: 136px; text-align: center; }
-.gore-oath h3 { color: #ef4f3c; }
-.gore-oath p { max-width: 24em; margin: 18px auto 0; font-size: 28px; text-wrap: balance; }
+.gore-loot { margin-top: 120px; text-align: center; }
+.gore-loot p { max-width: 30em; margin: 18px auto 0; font-size: 26px; text-wrap: balance; }
 
 .gore-facts { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 24px 40px; margin-top: 112px; }
 .gore-facts dt { color: #e2b25c; }
@@ -315,7 +295,6 @@ footer p { max-width: 70ch; }
   .blade-skal .tag { width: 111px; }
   .blade-gore .tag { width: 210px; }
   /* the small films need the width of their column: captions go below */
-  .gore-dreams figure:not(:first-child) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .skal-intro h2 img { width: 333px; }
   .arms ul { grid-template-columns: repeat(3, 1fr); margin-bottom: -36px; }
   .arms li { padding-bottom: 36px; }
@@ -366,20 +345,34 @@ footer p { max-width: 70ch; }
   .gore-key img { height: 88vw; }
   .gore-intro { margin-top: -56px; }
   .gore-line { font-size: 32px; }
-  .gore .lead, .gore-oath p { font-size: 24px; }
-  .gore-head, .gore-row, .gore-places { grid-template-columns: 1fr; }
-  .gore-head, .gore-row, .gore-oath { margin-top: 88px; }
-  .gore-head { gap: 14px; }
-  .gore-row { gap: 28px; }
-  .gore-cast { grid-template-columns: 1fr 1fr; gap: 32px 16px; margin-top: 32px; }
-  .gore-cast p { font-size: 20px; line-height: 1.25; }
-  .gore-places { gap: 44px; margin-top: 32px; }
+  .gore .lead, .gore-loot p { font-size: 24px; }
+  .gore-head { grid-template-columns: 1fr; gap: 14px; }
+  .gore-head, .gore-loot { margin-top: 88px; }
+  .gore-trailer { margin-top: 40px; }
+  .gore-play::before { width: 72px; height: 72px; }
+  .gore-play::after { margin-left: 6px; border-width: 14px 0 14px 22px; }
   .gore-facts { grid-template-columns: 1fr 1fr; margin-top: 72px; }
-  .gore-rest { margin-top: 48px; }
-  .gore-dreams { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 44px; margin-top: 32px; }
-  .gore-dreams figure:first-child, .gore-dreams figure:not(:first-child) { grid-column: 1; grid-row: auto; }
-  .gore-rest ul { gap: 4px 22px; }
-  .gore-rest li { font-size: 26px; }
+  .gore-hall { margin-top: 28px; }
+  .gore-roster { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+  .gore-stage { grid-template-columns: 1fr; margin-top: 8px; }
+  .gore-turn { width: min(300px, 78%); margin: 0 auto; }
+  .gore-class h4 { font-size: 46px; }
+  .gore-says { font-size: 22px; }
+  .gore-spec button span, .gore-place button span { font-size: 28px; }
+  .gore-spec button i, .gore-place button i { font-size: 19px; }
+  .gore-more { font-size: 20px; }
+  .gore-tiers { gap: 0 2px; }
+  .gore-tiers button { padding: 6px 7px 10px; font-size: 22px; }
+  .gore-view { grid-template-columns: 1fr; }
+  .gore-shots { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .gore-view.wild .gore-frame, .gore-js .gore-wild-name { aspect-ratio: 16 / 9; }
+  .gore-view.wild .gore-shots { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .gore-js .gore-wild-name { padding: 0 0 14px 16px; }
+  .gore-wild-name h4 { font-size: 44px; }
+  .gore-wild-name p { font-size: 18px; }
+  .gore-wild-cols { grid-template-columns: 1fr; }
+  .gore-wild-cols > div { font-size: 20px; }
+  .gore-wild-cols h5 { font-size: 28px; }
 
   .desk { padding-top: 56px; padding-bottom: 56px; }
 }
