@@ -76,7 +76,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .pitch { font-size: 24px; line-height: 1.45; }
 
 .wide img, .wide video { display: block; width: 100%; height: auto; }
-.sail img { height: min(56.25vw, 86svh); object-fit: cover; object-position: 50% 78%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22% 76%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22% 76%, transparent); }
+.sail img { height: min(56.25vw, 96svh); object-fit: cover; object-position: 50% 10%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7% 90%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 7% 90%, transparent); }
 /* the page takes the colour of the picture's sky above it and of its woods below it, and the picture fades into both.
    The sunset side of the sky carries on above the picture, so the top fade can end above the mountains and the sun. */
 .village { --sky: 104px; --wash: rgb(82 52 90); margin-top: 24px; padding: var(--sky) 0 120px; background: radial-gradient(ellipse 75% calc(var(--sky) + 12px) at 100% calc(var(--sky) + 12px), var(--wash), rgb(64 44 82 / .55) 45%, transparent), linear-gradient(var(--night), #1c2140 var(--sky), #1c2140 40%, #17222c 70%, #17222c calc(100% - 190px), var(--night)); }
@@ -336,7 +336,7 @@ footer p { max-width: 70ch; }
   .pitch { font-size: 20px; }
   .skal h3 { font-size: 24px; }
   .skal h4 { font-size: 16px; }
-  .sail img { height: 90vw; }
+  .sail img { height: 90vw; object-position: 65% 10%; }
   .skal-row, .skal-row.flip, .skal-head, .skal-pair { grid-template-columns: 1fr; }
   .skal-row, .skal-row.flip { gap: 28px; margin-top: 72px; }
   .skal-row.flip .shot { order: -1; }
