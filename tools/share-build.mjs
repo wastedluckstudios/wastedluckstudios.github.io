@@ -1,6 +1,9 @@
 // Puts the newest GitHub release of a game behind a hidden address and a password on the studio's site.
+// Several games can share one address and password: each run changes only its own game, told apart by "theme".
 //
-//   node tools/share-build.mjs <game.json> <secret.json> [--force] [--dry <folder>]
+//   node tools/share-build.mjs <game.json> <secret.json> [--force] [--dry <folder>] [--new-password]
+//
+// --new-password  closes the page for the old password. It takes ALL games off it, so every game must be shared again.
 //
 // <game.json>    what testers see: { repo, name, theme, files: [{ asset, label, steps: [] }] }
 // <secret.json>  { address, password }. NEVER in a public repository: this one is public.
@@ -29,11 +32,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
+const newPassword = args.includes('--new-password');
 const dry = args.includes('--dry') ? path.resolve(args[args.indexOf('--dry') + 1]) : null;
 const [gameFile, secretFile] = args;
 if (!gameFile || !secretFile) throw new Error('Use: node tools/share-build.mjs <game.json> <secret.json> [--force]');
 const game = JSON.parse(readFileSync(gameFile, 'utf8'));
 const { address, password } = JSON.parse(readFileSync(secretFile, 'utf8'));
+if (!/^[a-z0-9-]+$/.test(game.theme ?? '')) throw new Error('The game needs a "theme", for example "skal".');
 if (!/^[a-z0-9-]{8,}$/.test(address)) throw new Error('The address: at least 8 small letters, digits or hyphens.');
 if (!password || password.length < 12) throw new Error('The password: at least 12 characters.');
 
@@ -74,25 +79,37 @@ function pieces(b) {
 
 const id = pbkdf2Sync(address, 'wasted-luck-gate', ID_ITER, 16, 'sha256').toString('hex');
 const gatePath = `gate/${id}.json`;
-const refs = `refs/builds/${id}/`;
 
-git(['fetch', '-q', 'origin', 'main']);
-let old = null;
-try { old = JSON.parse(line(['show', `FETCH_HEAD:${gatePath}`], { quiet: true })); } catch { /* the first time */ }
+/** The gate file as it is on GitHub now, or null if there is none yet. Leaves FETCH_HEAD at the newest main. */
+function fetchGate() {
+  git(['fetch', '-q', 'origin', 'main']);
+  if (!line(['ls-tree', 'FETCH_HEAD', gatePath])) return null;
+  return JSON.parse(line(['show', `FETCH_HEAD:${gatePath}`]));
+}
+const old = fetchGate();
 const salt = old ? Buffer.from(old.salt, 'base64') : randomBytes(16);
 const key = pbkdf2Sync(address + '\n' + password, salt, ITER, 32, 'sha256');
+/** All games on the page. A wrong password must stop here: going on would throw the other games off the page. */
+function gamesIn(gate) {
+  if (!gate || newPassword) return {};
+  let page;
+  try { page = JSON.parse(open(key, id, Buffer.from(gate.data, 'base64'))); } catch {
+    throw new Error('There is a page at this address already, with another password. Nothing was changed.');
+  }
+  return page.games ?? { [page.theme]: page };
+}
 const sub = (use) => createHmac('sha256', key).update(use).digest();
 const [pieceKey, nameKey, ivKey] = ['piece', 'name', 'iv'].map(sub);
 
+// Each game has its builds in a place of its own, so that one never clears away those of another.
+const refs = `refs/builds/${id}/${createHmac('sha256', nameKey).update('game ' + game.theme).digest('hex').slice(0, 16)}/`;
+const live = gamesIn(old)[game.theme];
+
 const release = JSON.parse(gh('release', 'view', '-R', game.repo, '--json', 'tagName,name,publishedAt,body'));
 const about = createHash('sha256').update(JSON.stringify([game, release])).digest('hex');
-if (old && !force && !dry) {
-  let live = null;
-  try { live = JSON.parse(open(key, id, Buffer.from(old.data, 'base64'))); } catch { /* another password: make it new */ }
-  if (live?.about === about) {
-    console.log(`${release.tagName} is already on the page for testers.`);
-    process.exit(0);
-  }
+if (!force && !dry && live?.about === about) {
+  console.log(`${release.tagName} is already on the page for testers.`);
+  process.exit(0);
 }
 
 const temp = mkdtempSync(path.join(tmpdir(), 'share-build-'));
@@ -130,11 +147,14 @@ try {
   }
   const before = dry ? [] : line(['ls-remote', 'origin', `${refs}*`]).split('\n').filter(Boolean).map((l) => l.split('\t')[1]).sort();
   const page = { about, name: game.name, theme: game.theme, tag: release.tagName, title: release.name, date: release.publishedAt, notes: release.body, base, files };
-  const gate = JSON.stringify({ v: 1, salt: salt.toString('base64'), iter: ITER, data: seal(key, id, Buffer.from(JSON.stringify(page))).toString('base64') }) + '\n';
+  const gateWith = (now) => {
+    const games = { ...gamesIn(now), [game.theme]: page };
+    return JSON.stringify({ v: 1, salt: salt.toString('base64'), iter: ITER, data: seal(key, id, Buffer.from(JSON.stringify({ games }))).toString('base64') }) + '\n';
+  };
 
   if (dry) {
     mkdirSync(path.join(dry, 'gate'), { recursive: true });
-    writeFileSync(path.join(dry, gatePath), gate);
+    writeFileSync(path.join(dry, gatePath), gateWith(old));
     console.log(`Written to ${dry}, nothing published.`);
   } else {
     // What the last build already has up there need not be sent again: git must know its list of files for that.
@@ -143,9 +163,9 @@ try {
     console.log('Uploading the encrypted build...');
     git(['push', '-q', 'origin', `${commit}:${ref}`]);
 
-    const blob = line(['hash-object', '-w', '--stdin'], { input: gate });
     for (let go = 1; ; go++) {
-      git(['fetch', '-q', 'origin', 'main']);
+      // Read again each time: another game may have been shared while this one was uploading.
+      const blob = line(['hash-object', '-w', '--stdin'], { input: gateWith(fetchGate()) });
       const head = line(['rev-parse', 'FETCH_HEAD']);
       const index = { GIT_INDEX_FILE: path.join(temp, 'index') };
       git(['read-tree', head], { env: index });

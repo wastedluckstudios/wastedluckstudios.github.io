@@ -13,13 +13,13 @@
 @font-face { font-family: Nunito; src: url(/fonts/Nunito-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: Jersey; src: url(/fonts/Jersey10.woff2) format("woff2"); font-display: swap; }
 :root { --back: #000; --text: #f9ebd2; --dim: #b9ad98; --line: #4a4437; --act: #f9ebd2; --act-over: #fff; --on-act: #000; --font: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --size: 18px; }
-:root[data-theme="gorequiem"] { --text: #fff4d8; --dim: #b5aa94; --line: #43201c; --act: #6d1414; --act-over: #8c1c1a; --on-act: #fff4d8; --font: Jersey, sans-serif; --size: 23px; }
-:root[data-theme="skal"] { --back: #121826; --text: #e6edf2; --dim: #a9b8c6; --line: #2e3a4f; --act: #68a0c8; --act-over: #7db1d6; --on-act: #121826; --font: Nunito, sans-serif; --size: 17px; }
+[data-theme="gorequiem"] { --back: #000; --text: #fff4d8; --dim: #b5aa94; --line: #43201c; --act: #6d1414; --act-over: #8c1c1a; --on-act: #fff4d8; --font: Jersey, sans-serif; --size: 23px; }
+[data-theme="skal"] { --back: #121826; --text: #e6edf2; --dim: #a9b8c6; --line: #2e3a4f; --act: #68a0c8; --act-over: #7db1d6; --on-act: #121826; --font: Nunito, sans-serif; --size: 17px; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { background: var(--back); }
 body { min-height: 100svh; display: grid; place-items: center; padding: 48px clamp(20px, 5vw, 72px); background: var(--back); color: var(--text); font: var(--size)/1.5 var(--font); }
-main { width: 100%; max-width: 640px; }
+main { width: 100%; }
 img { display: block; height: auto; }
 a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
@@ -33,10 +33,14 @@ button:hover { background: var(--act-over); }
 button:disabled { opacity: .6; cursor: default; }
 form button { width: 100%; margin-top: 12px; }
 .say { min-height: 1.5em; margin-top: 12px; }
-#logo { width: min(100%, 420px); margin: 0 auto 28px; }
-#logo.px { width: 222px; image-rendering: pixelated; }
+body.open { display: block; padding: 0; }
+.game { min-height: 50svh; padding: 48px clamp(20px, 5vw, 72px); background: var(--back); color: var(--text); font: var(--size)/1.5 var(--font); }
+.game:only-of-type { min-height: 100svh; }
+.game > * { max-width: 640px; margin-left: auto; margin-right: auto; }
+.logo { width: min(100%, 420px); margin-bottom: 28px; }
+.logo.px { width: 222px; image-rendering: pixelated; }
 h1 { font-size: 1.5em; line-height: 1.2; font-weight: inherit; }
-h1:focus-visible { outline: 0; }
+#room:focus-visible { outline: 0; }
 .dim { color: var(--dim); }
 .file { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
@@ -49,10 +53,10 @@ ol, ul { padding-left: 1.3em; }
 .steps { margin-top: 14px; color: var(--dim); }
 details { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
 summary { cursor: pointer; }
-#notes > * { margin-top: 12px; }
-#notes li { margin-top: 6px; }
-#notes strong { font-weight: inherit; color: var(--text); }
-#notes { color: var(--dim); overflow-wrap: anywhere; }
+.notes > * { margin-top: 12px; }
+.notes li { margin-top: 6px; }
+.notes strong { font-weight: inherit; color: var(--text); }
+.notes { color: var(--dim); overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -74,14 +78,7 @@ summary { cursor: pointer; }
     </form>
   </section>
 
-  <section id="room" hidden>
-    <img id="logo" alt="">
-    <h1 tabindex="-1"></h1>
-    <p id="when" class="dim"></p>
-    <p id="phone" hidden>The game runs on a computer. Open this address there to download it.</p>
-    <div id="files"></div>
-    <details><summary>What is new</summary><div id="notes"></div></details>
-  </section>
+  <div id="room" tabindex="-1" hidden></div>
 </main>
 
 <script>
@@ -123,19 +120,32 @@ summary { cursor: pointer; }
     try { page = JSON.parse(new TextDecoder().decode(await open(await aes(raw), id, bytes(gate.data)))); }
     catch { say.textContent = 'That password is not right.'; button.disabled = false; $('#pw').select(); return; }
     const mac = await crypto.subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    show(page, await aes(await crypto.subtle.sign('HMAC', mac, text.encode('piece'))));
+    const key = await aes(await crypto.subtle.sign('HMAC', mac, text.encode('piece')));
+    const games = Object.values(page.games ?? { one: page }).sort((a, b) => a.name.localeCompare(b.name));
+    for (const g of games) show(g, key);
+    document.title = games.map((g) => g.name).join(' and ') + ' for testers';
+    document.body.classList.add('open');
+    $('#door').hidden = true;
+    $('#room').hidden = false;
+    $('#room').focus();
   });
 
   function show(page, key) {
-    document.documentElement.dataset.theme = page.theme;
-    document.title = page.name + ' for testers';
-    const logo = LOGOS[page.theme];
-    if (logo) { [$('#logo').src, $('#logo').width, $('#logo').height] = logo; $('#logo').alt = page.name; $('#logo').classList.toggle('px', page.theme === 'skal'); }
-    else $('#logo').hidden = true;
-    $('h1').textContent = page.title.includes(page.tag) ? page.title : `${page.tag}: ${page.title}`;
-    $('#when').textContent = 'Released ' + new Date(page.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const room = el('section', '', 'game'), files = el('div'), logo = LOGOS[page.theme];
+    room.dataset.theme = page.theme;
+    room.setAttribute('aria-label', page.name);
+    if (logo) {
+      const img = el('img', '', 'logo' + (page.theme === 'skal' ? ' px' : ''));
+      [img.src, img.width, img.height] = logo;
+      img.alt = page.name;
+      room.append(img);
+    }
+    const title = page.title || page.tag;
+    room.append(el('h1', title.includes(page.tag) ? title : `${page.tag}: ${title}`));
+    const when = 'Released ' + new Date(page.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const ua = navigator.userAgent, phone = /Android|iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    $('#phone').hidden = !phone;
+    room.append(el('p', when, 'dim'));
+    if (phone) room.append(el('p', 'The game runs on a computer. Open this address there to download it.'));
     const mine = /Windows/.test(ua) ? /windows/i : /Macintosh/.test(ua) ? /mac/i : /^/;
     for (const f of [...page.files].sort((a, b) => mine.test(b.label) - mine.test(a.label))) {
       const box = el('div', '', 'file');
@@ -151,12 +161,16 @@ summary { cursor: pointer; }
       for (const s of f.steps) steps.append(el('li', s));
       box.append(row, bar, say, steps);
       button.addEventListener('click', () => get(page, key, f, button, bar, say));
-      $('#files').append(box);
+      files.append(box);
     }
-    notes($('#notes'), page.notes || '');
-    $('#door').hidden = true;
-    $('#room').hidden = false;
-    $('h1').focus();
+    room.append(files);
+    if (page.notes) {
+      const more = el('details'), words = el('div', '', 'notes');
+      notes(words, page.notes);
+      more.append(el('summary', 'What is new'), words);
+      room.append(more);
+    }
+    $('#room').append(room);
   }
 
   async function get(page, key, f, button, bar, say) {
